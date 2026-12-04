@@ -7,10 +7,12 @@ An interactive web guide to planning and running over-dimensional cargo road mov
 
 ## Open it
 
-- Guide: `ODC_Move_Guide_Mohan_Ekanathan.html` (the site root opens this)
-- Training: `ODC_Training_Mohan_Ekanathan.html`
+- **Guide:** https://mogunhan-cyber.github.io/odc-move-guide/
+- **Training:** https://mogunhan-cyber.github.io/odc-move-guide/ODC_Training_Mohan_Ekanathan.html
 
-Both files are self-contained and link to each other, so keep them in the same folder.
+Both open in any browser, on desktop or phone. No sign-in is needed.
+
+To host your own copy, download `ODC_Move_Guide_Mohan_Ekanathan.html` and `ODC_Training_Mohan_Ekanathan.html` and keep them in the same folder. They link to each other.
 
 ## Disclaimer
 
