@@ -256,6 +256,44 @@ aside .tbtn{margin-top:6px}
    COLOUR the guide's own tokens: green brand, orange selection, red only for no-go
    TYPE IBM Plex Sans Condensed titles + IBM Plex Sans text, as the guide
    LAYOUT header + route band + module grid; module page is one column of numbered parts */
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:8px 12px;background:var(--panel);border:1px solid var(--line);border-bottom:3px solid var(--brand);border-radius:6px;padding:6px 10px;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.tb-back{flex:0 0 auto;font:600 13px var(--body);color:var(--brand);text-decoration:none;white-space:nowrap;padding:5px 8px;border-radius:4px}
+.tb-back:hover{background:var(--chip)}
+.tb-mods{flex:1 1 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.tb-m{flex:0 0 auto;font:600 12.5px var(--body);color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tb-m:hover{border-color:var(--accent)}
+.tb-m.ps{background:var(--chip);border-color:var(--brand);color:var(--brand)}
+.tb-m.lk{opacity:.45;cursor:not-allowed}
+.tb-m.cur{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tb-p{flex:0 0 auto;display:flex;align-items:center;gap:6px;position:relative}
+.tb-p b{font:700 14px var(--display);color:var(--brand);min-width:3ch;text-align:right}
+.tb-bar{width:80px;height:8px;border-radius:4px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+.tb-bar i{display:block;height:100%;background:var(--brand)}
+.tb-saved{position:absolute;right:0;top:calc(100% + 8px);font:600 12px var(--body);background:var(--brand);color:var(--on-brand);border-radius:4px;padding:3px 8px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.tb-saved.on{opacity:1}
+@media(max-width:760px){.tb-m span{display:none}.tb-bar{display:none}.tbar{flex-wrap:wrap}.tb-mods{order:3;flex-basis:100%}.tb-p{margin-left:auto}}
+#app{scroll-margin-top:70px;display:grid;gap:18px}
+.start{border-left:4px solid var(--brand)}
+.st-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 28px;padding:18px 20px;align-items:center}
+@media(max-width:860px){.st-in{grid-template-columns:minmax(0,1fr)}}
+.st-t h2{margin:6px 0 8px;font:700 clamp(1.4rem,2.6vw,1.9rem) var(--display);line-height:1.15}
+.st-t p{margin:0 0 14px;font-size:15px;max-width:62ch}
+.big{font-size:15px;padding:10px 18px}
+.st-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st-f div{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:8px 10px}
+.st-f b{display:block;font:700 1.35rem var(--display);color:var(--brand)}
+.st-f span{font-size:13px;color:var(--muted)}
+.scd{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.scd svg{display:block;width:100%;height:auto}
+.wm{font-size:14px;border-radius:4px;padding:8px 10px;background:var(--panel);border:1px dashed var(--accent)}
+.wm b{display:block;color:var(--accent-ink);font-size:13px}
+.bnav{padding-top:4px}
+.navb{font:600 13.5px var(--body);color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:8px 14px}
+.navb:hover{border-color:var(--accent)}
+.navb.nx{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.navb.lk{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){.bnav .sp{display:none}.bnav{display:grid;gap:8px}.navb{text-align:center}.phead .tools{width:100%}.hnav{display:none}}
 .back{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--body);color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:7px 12px;background:var(--card);white-space:nowrap}
 .back:hover{border-color:var(--accent)}
 .hnav{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
@@ -387,6 +425,7 @@ svg text{font-family:var(--body)}
   </div>
   <div class="hnav"><a class="back" id="back" href="ODC_Move_Guide_Mohan_Ekanathan.html">← Back to Guide</a></div>
 </header>
+<nav class="tbar" id="tbar" aria-label="Training menu"></nav>
 <main id="app"></main>
 <footer>
   <div class="legal">
@@ -404,6 +443,7 @@ svg text{font-family:var(--body)}
   </div>
 </footer>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ---- training content: 8 modules, values from the ODC Move Guide ---- */
 const MODS=[
@@ -644,6 +684,65 @@ const MODS=[
   {q:"Written incident follow-up within…",o:["24 hours","1 week","1 month"],a:0,w:"Written follow-up within 24 hours."}]}
 ];
 
+/* ---- scenario extras: a small diagram and "why this matters" for each scenario ---- */
+const SCX=[
+ [["frame","A frame left out of the data changes height, weight and CoG at once: every clearance, axle and lashing figure downstream is wrong."],
+  ["rev","The approval is only valid for what the reviewer saw. Moving on a different revision means moving without approval, and insurance may not respond."],
+  ["weigh","Under-declared weight overloads axles and lashings, and an overweight vehicle may not continue until the excess is unloaded (Oman example, Art. 26)."]],
+ [["line","Contact or flashover with a live line can kill the crew and black out a town. The line owner's minimum is a hard limit, not a target."],
+  ["slope","A real line-trip alert: a heavy carrier stopped on a steep grade under a live line; raising its jacks tripped the line. Most of the risk sits in unplanned stops."],
+  ["height","A few centimetres decide every line, bridge and sign crossing. The route survey is only as good as the height it was checked against."]],
+ [["bridge","A bridge failure under a 294 t load is catastrophic and public. Structures are checked by their owner before the permit is applied for."],
+  ["grade","A combination that stalls on a grade can roll back. Pull margin is planned before the move, never discovered on the hill."],
+  ["cog","Real CoG has tolerance and cargo can shift. A shifted CoG can push one axle group over its limit while the total looks fine."]],
+ [["wind","Wind on a tall, wide face adds side load exactly where the stability margin is smallest. Desert winds rise fast."],
+  ["speed","Lateral force grows with the square of speed. 40 km/h on a 30 km/h design is almost 80% more side load in a curve."],
+  ["turn","A tighter radius raises lateral acceleration at the same speed. The calculation must use the real radius from the survey."]],
+ [["belt","Belts stretch more and cut on edges; a lower rating changes the restraint the calculation proved. Substitutions void the design."],
+  ["lug","Improvised lashing points can tear out or damage a pressure vessel. The drawing must use points that exist and are rated."],
+  ["log","If checks are not recorded with km, nobody can prove the lashing was kept tight. After an incident, unrecorded checks did not happen."]],
+ [["permit","Without the police permit the convoy is illegal and can be stopped, fined and held at the roadside with an oversize load."],
+  ["moon","Night legs carry extra risk: visibility, fatigue and lighting. They need their own approval and lighting layout."],
+  ["voc","An expired VOC can get the permit refused at the last minute, which delays the whole move and every party waiting on it."]],
+ [["release","An unlashed load on a trailer is free to move. Many offloading incidents happen in the minutes between lashing off and crane on."],
+  ["plan","A loaded trailer waiting at site for a lift plan is a parked hazard, and the pressure to improvise a heavy lift is high."],
+  ["inspect","Damage found later cannot be placed on the right party. Photos at arrival protect everyone and close the move cleanly."]],
+ [["escort","A gap in the convoy lets traffic in beside a wide load. The convoy moves as one unit at the load's speed."],
+  ["tyre","Jacking a loaded hydraulic trailer without a plan can tip the load. The tyre crew and support method are named before departure."],
+  ["storm","In a sandstorm other drivers cannot see the load. Stop limits and waiting places exist so the decision is quick and safe."]]];
+
+function mini(kind){const W=320,H=120;const g=`<rect width="${W}" height="${H}" rx="4" style="fill:var(--card)"/><rect y="100" width="${W}" height="20" style="fill:var(--chip)"/>`;
+ const trk=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s||1})"><rect x="0" y="-10" width="90" height="8" style="fill:var(--s1)"/><rect x="12" y="-40" width="66" height="30" rx="14" style="fill:var(--panel);stroke:var(--fg)" stroke-width="1.5"/><rect x="92" y="-26" width="28" height="24" rx="3" style="fill:var(--brand)"/>${[8,22,36,50,64,78,100,114].map(c=>`<circle cx="${c}" cy="0" r="5" style="fill:var(--fg)"/>`).join("")}</g>`;
+ const t=(x,y,s,a,c)=>`<text x="${x}" y="${y}" font-size="${a||12}" font-weight="700" ${s?'text-anchor="middle"':""} style="fill:${c||"var(--fg)"}">`;
+ const doc=(x,y,l1,l2,c)=>`<g transform="translate(${x},${y})"><rect width="70" height="84" rx="3" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><path d="M10 20h50M10 30h40M10 40h46" style="stroke:var(--line)" stroke-width="3"/>${t(35,64,1,13,c)}${l1}</text>${l2?t(35,78,1,10,"var(--muted)")+l2+"</text>":""}</g>`;
+ const pole=`<path d="M40 100V14M280 100V14" style="stroke:var(--muted)" stroke-width="3"/>`;
+ const S={
+  frame:g+trk(90,100)+`<rect x="100" y="54" width="70" height="8" style="fill:var(--accent)"/><path d="M110 54l25-18 25 18" fill="none" style="stroke:var(--accent)" stroke-width="3"/>`+t(230,40,0,12,"var(--accent-ink)")+"frame not in data</text>",
+  rev:g+doc(40,10,"Rev 0","approved","var(--brand)")+`<path d="M130 52h50" style="stroke:var(--high)" stroke-width="3" stroke-dasharray="5 4"/>`+t(155,44,1,16,"var(--high)")+"≠</text>"+doc(200,10,"Rev 1","on the yard","var(--high)"),
+  weigh:g+doc(40,10,"≈220 t","GA drawing","var(--high)")+`<rect x="190" y="60" width="90" height="34" rx="4" style="fill:var(--panel);stroke:var(--brand)" stroke-width="2"/>`+t(235,83,1,16,"var(--brand)")+"226 t</text>"+t(235,52,1,11,"var(--muted)")+"weighbridge</text>",
+  line:g+pole+`<path d="M40 16Q160 70 280 16" fill="none" style="stroke:var(--fg)" stroke-width="2"/><rect x="40" y="43" width="240" height="22" style="fill:var(--high)" opacity=".15"/>`+trk(100,100,.95)+t(160,38,1,11,"var(--high)")+"1.7 m &lt; 2.0 m minimum</text>",
+  slope:g+`<path d="M0 108L320 60V120H0Z" style="fill:var(--chip)"/>`+`<path d="M200 90V8M300 76V8" style="stroke:var(--muted)" stroke-width="3"/><path d="M200 12Q250 40 300 12" fill="none" style="stroke:var(--fg)" stroke-width="2"/><g transform="rotate(-8.5 160 90)">${trk(150,88,.8)}</g><circle cx="40" cy="24" r="10" style="fill:var(--muted)" opacity=".5"/>`+t(16,60,0,11,"var(--high)")+"no hold under the line</text>",
+  height:g+`<rect x="90" y="40" width="40" height="60" style="fill:var(--s1)"/><rect x="190" y="30" width="40" height="70" style="fill:var(--accent)"/>`+t(110,32,1,11)+"survey</text>"+t(210,22,1,11,"var(--accent-ink)")+"+0.25 m</text><path d=\"M60 30H260\" style=\"stroke:var(--high)\" stroke-dasharray=\"4 3\"/>",
+  bridge:g+`<path d="M20 70H300" style="stroke:var(--s1)" stroke-width="10"/><path d="M90 74L110 100H210L230 74" style="fill:var(--chip);stroke:var(--fg)" stroke-width="1.5"/>`+trk(100,66,.8)+`<rect x="240" y="18" width="60" height="26" rx="3" style="fill:var(--panel);stroke:var(--high)" stroke-width="2"/>`+t(270,36,1,13,"var(--high)")+"&lt;294 t</text>",
+  grade:g+`<path d="M0 110L320 50V120H0Z" style="fill:var(--chip)"/><g transform="rotate(-10.6 160 80)">${trk(110,82,.8)}<rect x="70" y="56" width="30" height="20" rx="3" style="fill:var(--c-amber)"/><circle cx="78" cy="78" r="4" style="fill:var(--fg)"/><circle cx="94" cy="78" r="4" style="fill:var(--fg)"/></g>`+t(20,30,0,12,"var(--accent-ink)")+"6% grade · pusher</text>",
+  cog:g+[0,1,2].map(i=>`<rect x="${60+i*80}" y="${100-[50,78,46][i]}" width="50" height="${[50,78,46][i]}" style="fill:${i===1?"var(--high)":"var(--s1)"}"/>`).join("")+`<path d="M150 14v80" style="stroke:var(--accent)" stroke-dasharray="4 3"/><circle cx="168" cy="18" r="7" style="fill:var(--accent)"/>`+t(180,22,0,11)+"CoG shifted</text>",
+  wind:g+trk(110,100)+[30,50,70].map(y=>`<path d="M20 ${y}h60" style="stroke:var(--c-blue)" stroke-width="3" marker-end="url(#mar)"/>`).join("")+`<defs><marker id="mar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 10 5 0 9z" style="fill:var(--c-blue)"/></marker></defs>`+t(250,40,1,12,"var(--c-blue)")+"side wind</text>",
+  speed:g+`<path d="M90 96A70 70 0 0 1 230 96" fill="none" style="stroke:var(--line)" stroke-width="10"/><path d="M90 96A70 70 0 0 1 140 30" fill="none" style="stroke:var(--brand)" stroke-width="10"/><path d="M160 96L205 44" style="stroke:var(--high)" stroke-width="4"/><circle cx="160" cy="96" r="6" style="fill:var(--fg)"/>`+t(160,80,1,13,"var(--high)")+"40</text>"+t(120,22,1,12,"var(--brand)")+"30 max</text>",
+  turn:g+`<ellipse cx="160" cy="62" rx="110" ry="40" fill="none" style="stroke:var(--s1)" stroke-width="12"/><ellipse cx="160" cy="62" rx="70" ry="22" style="fill:var(--chip)"/><path d="M160 62L230 62" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>`+t(196,56,1,11,"var(--accent-ink)")+"real R</text>",
+  belt:g+`<path d="M70 20V90" style="stroke:var(--fg)" stroke-width="6" stroke-dasharray="10 4"/>`+t(70,108,1,11)+"chain (drawing)</text><rect x=\"236\" y=\"20\" width=\"14\" height=\"70\" style=\"fill:var(--c-amber)\"/>"+t(243,108,1,11,"var(--high)")+"belt (supplied)</text>"+t(160,60,1,22,"var(--high)")+"≠</text>",
+  lug:g+`<rect x="60" y="30" width="200" height="56" rx="28" style="fill:var(--panel);stroke:var(--fg)" stroke-width="1.5"/><circle cx="90" cy="86" r="7" style="fill:var(--brand)"/><circle cx="230" cy="86" r="7" style="fill:var(--brand)"/>`+t(150,92,1,18,"var(--high)")+"✕</text>"+t(185,92,1,18,"var(--high)")+"✕</text>"+t(160,22,1,11,"var(--muted)")+"points on drawing, not on cargo</text>",
+  log:g+doc(120,8,"km ?","daily log","var(--high)"),
+  permit:g+doc(120,8,"TO BE","ADDED","var(--high)")+t(40,40,0,12)+"Police</text>"+t(40,56,0,12)+"permit</text>",
+  moon:`<rect width="320" height="120" rx="4" style="fill:#13241a"/><circle cx="260" cy="30" r="14" style="fill:#f4e7b5"/><path d="M0 100H320" style="stroke:#55705d" stroke-width="10"/>`+trk(90,96,.8)+t(20,30,0,12,"#ffb37a")+"night leg · no approval</text>",
+  voc:g+trk(80,100)+`<rect x="210" y="20" width="80" height="34" rx="3" style="fill:var(--high-bg);stroke:var(--high)" stroke-width="2"/>`+t(250,42,1,12,"var(--high)")+"VOC expired</text>",
+  release:g+trk(110,100)+`<path d="M60 100L40 12" style="stroke:var(--c-amber)" stroke-width="8"/><path d="M135 62l-8 30M170 62l8 30" style="stroke:var(--high)" stroke-width="2" stroke-dasharray="3 3"/>`+t(230,30,1,11,"var(--high)")+"chains off, crane not ready</text>",
+  plan:g+doc(120,8,"DRAFT","lift plan","var(--high)")+trk(10,100,.6),
+  inspect:g+doc(60,8,"✓ photos","on arrival","var(--brand)")+`<rect x="190" y="34" width="70" height="46" rx="6" style="fill:var(--fg)"/><circle cx="225" cy="57" r="14" style="fill:var(--card)"/><circle cx="225" cy="57" r="8" style="fill:var(--fg)"/>`,
+  escort:g+`<path d="M0 90H320" style="stroke:var(--s1)" stroke-width="10"/>`+trk(20,86,.6)+`<rect x="250" y="70" width="50" height="16" rx="3" style="fill:var(--c-amber)"/><path d="M110 60H240" style="stroke:var(--high)" stroke-width="2" stroke-dasharray="5 4"/>`+t(175,52,1,11,"var(--high)")+"gap: 50 vs 30 km/h</text>",
+  tyre:g+trk(90,100)+`<path d="M138 100l6-14 6 14 6-14 6 14" fill="none" style="stroke:var(--high)" stroke-width="3"/>`+t(240,40,1,12,"var(--high)")+"tyre burst</text>",
+  storm:g+trk(90,100)+`<rect width="320" height="120" rx="4" style="fill:#d4a35a" opacity=".45"/>`+t(160,30,1,13,"#5a3a0a")+"visibility below stop limit</text>"};
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">${S[kind]||g}</svg>`;}
+
 {
 /* ---- links: artifact URLs inside claude.ai, relative files when self-hosted ---- */
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
@@ -655,7 +754,7 @@ const guideLink=st=>`<a class="glink" href="${GUIDE_URL}#stage-${st}"${IN_CLAUDE
 const KEY="odc-training-v1";
 let ST={m:{},name:""};
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.m)ST=o;}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+let savedT=0;const save=()=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){ok=false;}const s=document.getElementById("tb-saved");if(s){s.textContent=ok?"✓ Progress saved":"Progress not saved in this browser";s.classList.add("on");clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove("on"),1800);}bar();};
 const ms=id=>ST.m[id]||(ST.m[id]={sc:{},act:{},best:0,learn:0});
 const passed=id=>ms(id).best>=4;
 const unlocked=id=>id===1||passed(id-1);
@@ -691,9 +790,17 @@ function routeSvg(){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Route to readiness: ${np} of 8 modules passed">${h}</svg>`;}
 function truckIcon(){return `<g transform="translate(-34,-6)"><rect x="0" y="10" width="44" height="6" rx="1" style="fill:var(--s1)"/><rect x="4" y="0" width="34" height="10" rx="3" style="fill:var(--panel);stroke:var(--fg)" stroke-width="1.5"/><rect x="44" y="4" width="18" height="12" rx="2" style="fill:var(--brand)"/><rect x="52" y="6" width="8" height="5" style="fill:#cfe9f5"/><circle cx="8" cy="18" r="4" style="fill:var(--fg)"/><circle cx="20" cy="18" r="4" style="fill:var(--fg)"/><circle cx="32" cy="18" r="4" style="fill:var(--fg)"/><circle cx="56" cy="18" r="4" style="fill:var(--fg)"/></g>`;}
 
+function bar(){const nb=document.getElementById("tbar");if(!nb)return;const np=nPassed(),pct=Math.round(np/8*100),h=location.hash.replace("#","");
+  nb.innerHTML=`<a class="tb-back" href="${GUIDE_URL}"${IN_CLAUDE?' target="_blank" rel="noopener"':''}>← Back to Guide</a><div class="tb-mods" role="list"><a role="listitem" href="#" class="tb-m${h===""?" cur":""}">Overview</a>${MODS.map(m=>`<a role="listitem" href="#m${m.id}" class="tb-m${passed(m.id)?" ps":""}${unlocked(m.id)?"":" lk"}${h==="m"+m.id?" cur":""}" title="Module ${m.id}: ${m.title}${unlocked(m.id)?"":" (locked)"}">${passed(m.id)?"✓":m.id}<span> ${m.short}</span></a>`).join("")}<a role="listitem" href="#cert" class="tb-m${np===8?" ps":" lk"}${h==="cert"?" cur":""}">🎓<span> Certificate</span></a></div><div class="tb-p"><span class="tb-bar"><i style="width:${pct}%"></i></span><b>${pct}%</b><span class="tb-saved" id="tb-saved"></span></div>`;
+  nb.querySelectorAll(".tb-m.lk").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();}));}
 function dash(){
   const np=nPassed(),pct=Math.round(np/8*100),next=MODS.find(m=>!passed(m.id));
-  app.innerHTML=`<section class="panel"><div class="phead"><h2>Your route to readiness</h2><div class="tools">${next?`<button type="button" class="primary" id="cont">${np?"Continue":"Start"}: Module ${next.id} ▸</button>`:`<button type="button" class="primary" id="gocert">View certificate ▸</button>`}</div></div>
+  const started=MODS.some(m=>ms(m.id).learn);
+  const startCard=`<section class="panel start"><div class="st-in"><div class="st-t"><span class="tag">${np===8?"Completed":started?"Welcome back":"Start here"}</span><h2>${np===8?"You are move ready.":started?"Pick up where you left off.":"Become ODC move ready in eight short modules."}</h2>
+    <p>Work through the modules in order. Each has four parts: <b>Learn</b> the key points, solve <b>field scenarios</b>, <b>practise</b> with calculators and checks, then take a <b>five-question check</b>.</p>
+    <button type="button" class="primary big" id="startbtn">${np===8?"🎓 View your certificate":started?"▶ Continue: Module "+next.id:"🎓 Start Training"}</button></div>
+    <div class="st-f"><div><b>8</b><span>modules, unlocked in order</span></div><div><b>~80 min</b><span>about 10 minutes per module</span></div><div><b>80%</b><span>pass mark: 4 of 5 correct in each check; retake any time</span></div><div><b>🎓</b><span>certificate with your name and date, as PDF</span></div></div></div></section>`;
+  app.innerHTML=startCard+`<section class="panel"><div class="phead"><h2>Your route to readiness</h2><div class="tools">${next?`<button type="button" class="primary" id="cont">${np?"Continue":"Start"}: Module ${next.id} ▸</button>`:`<button type="button" class="primary" id="gocert">View certificate ▸</button>`}</div></div>
   <div class="tr-body">
    <div class="prog"><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><span>${np} of 8 modules passed · pass mark 80% (4 of 5)</span></div>
    <div class="route">${routeSvg()}</div>
@@ -705,6 +812,7 @@ function dash(){
   </div></section>`;
   app.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{const id=+b.dataset.m;if(unlocked(id))location.hash="m"+id;else{b.querySelector("p").textContent="Pass Module "+(id-1)+" with 4 of 5 to unlock this module.";}});
   const c=document.getElementById("cont");if(c)c.onclick=()=>{location.hash="m"+next.id;};
+  document.getElementById("startbtn").onclick=()=>{location.hash=next?"m"+next.id:"cert";};
   const g=document.getElementById("gocert");if(g)g.onclick=()=>{location.hash="cert";};
   document.getElementById("reset").onclick=()=>{const rs=document.getElementById("rs");rs.innerHTML=`<span>Clear all scores and badges?</span><button type="button" id="ry">Yes, reset</button><button type="button" id="rn">Keep</button>`;
     document.getElementById("ry").onclick=()=>{ST={m:{},name:ST.name||""};save();dash();};document.getElementById("rn").onclick=dash;};
@@ -817,10 +925,10 @@ function calcWire(c,key){const C=CALC[c],run=()=>{const v={};C.f.forEach(([k])=>
   app.querySelector(`[data-rs="${key}"]`).onclick=()=>{C.f.forEach(([k,,d])=>{document.getElementById(key+"-"+k).value=k==="dir"?0:d;});run();};run();}
 
 /* ---- scenario / question card ---- */
-function scHtml(s,lab,key,done){return `<div class="sc${done?" done":""}" id="${key}"><span class="sl">${lab}${done?" · ✓":""}</span><p class="sq">${s.q}</p><div class="opts">${s.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join("")}</div><div class="fbw"></div></div>`;}
+function scHtml(s,lab,key,done){return `<div class="sc${done?" done":""}" id="${key}"><span class="sl">${lab}${done?" · ✓":""}</span>${s.d?`<div class="scd">${mini(s.d)}</div>`:""}<p class="sq">${s.q}</p><div class="opts">${s.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join("")}</div><div class="fbw"></div></div>`;}
 function scWire(s,key,onRight){const el=document.getElementById(key);el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=s.o[+b.dataset.i];
   el.querySelectorAll(".opt").forEach(x=>x.classList.remove("ok","bad"));b.classList.add(o[1]?"ok":"bad");
-  el.querySelector(".fbw").innerHTML=`<div class="fb${o[1]?"":" bad"}"><b>${o[1]?"✅ Correct":"❌ Not this one"}</b>${o[2]}${o[1]?"":" Try another option."}</div>`;
+  el.querySelector(".fbw").innerHTML=`<div class="fb${o[1]?"":" bad"}"><b>${o[1]?"✅ Correct":"❌ Not this one"}</b>${o[2]}${o[1]?"":" Try another option."}</div>${o[1]&&s.m?`<div class="wm"><b>Why this matters</b>${s.m}</div>`:""}`;
   if(o[1]){el.classList.add("done");onRight&&onRight();}});}
 
 /* ---- module page ---- */
@@ -831,14 +939,16 @@ function modPage(id){const m=MODS.find(x=>x.id===id);if(!m||!unlocked(id)){locat
    <div class="tools"><button type="button" id="home">◀ All modules</button>${id>1?`<button type="button" id="prev">◀ Module ${id-1}</button>`:""}${id<8?`<button type="button" id="next" ${unlocked(id+1)?"":"disabled title='Pass this module to unlock'"}>Module ${id+1} ▶</button>`:""}</div></div>
    <div class="tr-body">
    <div class="sec"><h3><span class="k">1</span>Learn</h3><div class="in"><div class="learn"><div><p class="lead">${m.lead}</p><ul>${m.points.map(p=>`<li>${p}</li>`).join("")}</ul></div><figure class="fig" style="margin:0">${FIG[m.fig]()}<figcaption>${m.cap}</figcaption></figure></div>${guideLink(m.stage)}</div></div>
-   <div class="sec"><h3><span class="k">2</span>Field scenarios<span class="r" id="scn">${nsc()} of ${m.sc.length} solved</span></h3><div class="in"><div class="scs">${m.sc.map((x,i)=>scHtml(x,"SCENARIO "+(i+1),"sc"+i,s.sc[i])).join("")}</div></div></div>
+   <div class="sec"><h3><span class="k">2</span>Field scenarios<span class="r" id="scn">${nsc()} of ${m.sc.length} solved</span></h3><div class="in"><div class="scs">${m.sc.map((x,i)=>scHtml(Object.assign({d:SCX[id-1][i][0],m:SCX[id-1][i][1]},x),"SCENARIO "+(i+1),"sc"+i,s.sc[i])).join("")}</div></div></div>
    ${m.acts.map((a,i)=>`<div class="sec"><h3><span class="k">${3+i}</span>${a.title}<span class="r" id="acr${i}">${s.act[i]?"✓ Done":""}</span></h3><div class="in" id="act${i}"></div></div>`).join("")}
-   <div class="sec"><h3><span class="k">${3+m.acts.length}</span>Quick check<span class="r">Pass mark 4 of 5 · best ${s.best?s.best+"/5":"–"}</span></h3><div class="in" id="quiz"></div></div>
+   <div class="sec"><h3><span class="k">${3+m.acts.length}</span>Quick check<span class="r">Pass mark 4 of 5 (80%) · best ${s.best?s.best+"/5":"–"}</span></h3><div class="in" id="quiz"></div></div>
+   <div class="mnav bnav">${id>1?`<a class="navb" href="#m${id-1}">◀ Previous: Module ${id-1}</a>`:`<a class="navb" href="#">◀ Overview</a>`}<span class="sp"></span><a class="navb" href="#">Overview</a><span class="sp"></span>${id<8?`<a class="navb nx${unlocked(id+1)?"":" lk"}" id="bnext" href="#m${id+1}">Next: Module ${id+1} ▶</a>`:`<a class="navb nx${nPassed()===8?"":" lk"}" id="bnext" href="#cert">Certificate ▶</a>`}</div>
    </div></section>`;
+  const bn=document.getElementById("bnext");bn.addEventListener("click",ev=>{if(bn.classList.contains("lk")){ev.preventDefault();bn.textContent="Pass the quick check (4 of 5) to unlock";}});
   document.getElementById("home").onclick=()=>{location.hash="";};
   const pv=document.getElementById("prev");if(pv)pv.onclick=()=>{location.hash="m"+(id-1);};
   const nx=document.getElementById("next");if(nx)nx.onclick=()=>{if(unlocked(id+1))location.hash="m"+(id+1);};
-  m.sc.forEach((x,i)=>scWire(x,"sc"+i,()=>{s.sc[i]=1;save();document.getElementById("scn").textContent=nsc()+" of "+m.sc.length+" solved";}));
+  m.sc.forEach((x,i)=>scWire(Object.assign({m:SCX[id-1][i][1]},x),"sc"+i,()=>{s.sc[i]=1;save();document.getElementById("scn").textContent=nsc()+" of "+m.sc.length+" solved";}));
   const done=i=>{s.act[i]=1;save();document.getElementById("acr"+i).textContent="✓ Done";};
   m.acts.forEach((a,i)=>{const box=document.getElementById("act"+i);
     if(a.type==="order")orderAct(box,a,()=>done(i));
@@ -879,7 +989,7 @@ function quiz(m){const box=document.getElementById("quiz"),s=ms(m.id);
     const was=passed(m.id);s.best=Math.max(s.best||0,n);save();const pass=n>=4;
     document.querySelector(".qres").innerHTML=`<span class="pill ${pass?"ok":"no"}">${n} of 5 · ${n*20}%</span><span>${pass?(was?"Passed again.":`Passed. <b>${m.badge}</b> badge earned${m.id<8?" and Module "+(m.id+1)+" unlocked":""}.`):"Not yet: 4 of 5 needed. Review the feedback and try again."}</span>${pass&&m.id<8?`<button type="button" class="primary" id="qnext">Go to Module ${m.id+1} ▶</button>`:""}${pass&&m.id===8?`<button type="button" class="primary" id="qcert">Get your certificate ▶</button>`:""}<button type="button" id="qagain">${pass?"Retake":"Try again"}</button>`;
     const g=document.getElementById("qnext");if(g)g.onclick=()=>{location.hash="m"+(m.id+1);};const c=document.getElementById("qcert");if(c)c.onclick=()=>{location.hash="cert";};
-    document.getElementById("qagain").onclick=()=>quiz(m);const nx=document.getElementById("next");if(nx&&unlocked(m.id+1)){nx.disabled=false;nx.removeAttribute("title");}};}
+    document.getElementById("qagain").onclick=()=>quiz(m);const nx=document.getElementById("next");if(nx&&unlocked(m.id+1)){nx.disabled=false;nx.removeAttribute("title");}const bn=document.getElementById("bnext");if(bn&&pass){bn.classList.remove("lk");bn.textContent=m.id<8?"Next: Module "+(m.id+1)+" ▶":"Certificate ▶";}};}
 
 /* ---- certificate ---- */
 const today=()=>{const d=new Date();return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});};
@@ -887,7 +997,7 @@ const certId=n=>{let h=0;for(const c of (n+today()))h=(h*31+c.charCodeAt(0))>>>0
 function certPage(){const all=nPassed()===8;
   if(!all){app.innerHTML=`<section class="panel"><div class="phead"><h2>ODC Move Readiness certificate</h2><div class="tools"><button type="button" id="home">◀ All modules</button></div></div><div class="tr-body"><p style="margin:0;font-size:15px">The certificate unlocks when all 8 modules are passed. You have passed <b>${nPassed()} of 8</b>.</p></div></section>`;document.getElementById("home").onclick=()=>{location.hash="";};return;}
   app.innerHTML=`<section class="panel"><div class="phead"><h2>ODC Move Readiness certificate</h2><div class="tools"><button type="button" id="home">◀ All modules</button></div></div><div class="tr-body cert">
-   <div class="row"><label for="cname" style="font-weight:600">Name on the certificate</label><input id="cname" autocomplete="name" placeholder="Your full name" value="${esc(ST.name||"")}"><button type="button" class="primary" id="cpng">Download certificate (PNG)</button>${IN_CLAUDE?"":'<button type="button" id="cprint">Print or save as PDF</button>'}<span id="cmsg" class="note"></span></div>
+   <div class="row"><label for="cname" style="font-weight:600">Name on the certificate</label><input id="cname" autocomplete="name" placeholder="Your full name" value="${esc(ST.name||"")}"><button type="button" class="primary" id="cpdf">Download certificate (PDF)</button><button type="button" id="cpng">PNG image</button>${IN_CLAUDE?"":'<button type="button" id="cprint">Print or save as PDF</button>'}<span id="cmsg" class="note"></span></div>
    <div class="frame" id="certframe"><span class="tag" style="justify-self:center">Certificate of completion</span><h2>ODC Move Readiness</h2><p style="margin:0;color:var(--muted)">This certifies that</p><div class="nm" id="cnm">${esc(ST.name||"Your name")}</div>
     <p style="margin:6px auto 0;max-width:60ch">has completed all eight modules of the ODC Move Readiness Training, passing each knowledge check at 80% or above:</p>
     <p style="margin:0 auto;max-width:72ch;color:var(--muted);font-size:13.5px">${MODS.map(m=>m.title+" ("+ms(m.id).best+"/5)").join(" · ")}</p>
@@ -896,13 +1006,15 @@ function certPage(){const all=nPassed()===8;
   document.getElementById("home").onclick=()=>{location.hash="";};
   const nm=document.getElementById("cname");nm.oninput=()=>{ST.name=nm.value.trim().slice(0,80);save();document.getElementById("cnm").textContent=ST.name||"Your name";};
   const pr=document.getElementById("cprint");if(pr)pr.onclick=()=>{try{window.print();}catch(e){}};
-  document.getElementById("cpng").onclick=async()=>{const msg=document.getElementById("cmsg");if(!ST.name){msg.textContent="Type your name first.";nm.focus();return;}msg.textContent="Preparing…";
-    try{const blob=await certPng();const fn="ODC_Move_Readiness_"+ST.name.replace(/[^A-Za-z0-9]+/g,"_")+".png";let d=null;
+  const dl=pdf=>async()=>{const msg=document.getElementById("cmsg");if(!ST.name){msg.textContent="Type your name first.";nm.focus();return;}msg.textContent="Preparing…";
+    try{let blob=await certPng(pdf?"image/jpeg":"image/png");if(pdf){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("nopdf");const doc=new J({orientation:"landscape",unit:"mm",format:"a4"});const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob);});doc.addImage(url,"JPEG",0,0,297,210);blob=doc.output("blob");}
+      const fn="ODC_Move_Readiness_"+ST.name.replace(/[^A-Za-z0-9]+/g,"_")+(pdf?".pdf":".png");let d=null;
       try{d=IN_CLAUDE?await window.claude.use("downloads"):null;}catch(e){}
       if(d){await d.save({filename:fn,data:blob});msg.textContent="Saved "+fn+".";}
       else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);msg.textContent="Saved "+fn+".";}}
-    catch(e){msg.textContent=e&&e.code==="declined"?"Download cancelled.":"This view could not save the file.";}};}
-async function certPng(){try{await document.fonts.ready;}catch(e){}
+    catch(e){msg.textContent=e&&e.code==="declined"?"Download cancelled.":e&&e.message==="nopdf"?"The PDF library did not load (offline?). Use the PNG image instead.":"This view could not save the file.";}};
+  document.getElementById("cpdf").onclick=dl(true);document.getElementById("cpng").onclick=dl(false);}
+async function certPng(type){try{await document.fonts.ready;}catch(e){}
   const W=1600,H=1130,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),G="#138013",O="#ff5f00",INK="#0f3d1a",MU="#4d6b55";
   x.fillStyle="#ffffff";x.fillRect(0,0,W,H);x.strokeStyle=G;x.lineWidth=10;x.strokeRect(40,40,W-80,H-80);x.lineWidth=2;x.strokeRect(62,62,W-124,H-124);
   x.fillStyle=O;x.fillRect(62,62,W-124,10);
@@ -921,11 +1033,11 @@ async function certPng(){try{await document.fonts.ready;}catch(e){}
   x.textAlign="right";x.fillStyle=INK;x.font="700 30px 'IBM Plex Sans Condensed', sans-serif";x.fillText(today(),W-140,H-170);
   x.font="400 22px 'IBM Plex Mono', monospace";x.fillStyle=MU;x.fillText("Certificate "+certId(ST.name),W-140,H-136);
   C("General guidance training. Not an engineering approval or licence for any specific move.",H-90,"400 19px 'IBM Plex Sans', sans-serif",MU);
-  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("png")),"image/png"));}
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("png")),type||"image/png",.92));}
 
 /* ---- routing ---- */
 function route(){const h=location.hash.replace("#","");const mm=/^m([1-8])$/.exec(h);
-  if(mm)modPage(+mm[1]);else if(h==="cert")certPage();else dash();
+  if(mm)modPage(+mm[1]);else if(h==="cert")certPage();else dash();bar();
   if(h)try{app.scrollIntoView({block:"start"});}catch(e){}}
 addEventListener("hashchange",route);route();
 }

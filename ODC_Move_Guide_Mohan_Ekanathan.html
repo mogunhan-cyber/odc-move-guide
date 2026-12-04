@@ -255,7 +255,7 @@ aside .tbtn{margin-top:6px}
 <header>
   <div class="brand wm"><div class="wm-name">Mohan Ekanathan <span class="wm-pn">CMILT</span></div><div class="wm-role">Logistics &amp; Supply Chain Professional</div><a class="wm-li" href="https://www.linkedin.com/in/mohanekanathan/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <div class="htext">
-    <div class="tag">ODC road moves · Plan, check, deliver</div>
+    <div class="tagrow"><div class="tag">ODC road moves · Plan, check, deliver</div><a class="hstart" id="hstart" href="ODC_Training_Mohan_Ekanathan.html">🎓 Start Training</a></div>
     <h1>Module Overview: Over-Dimensional Cargo Planning &amp; Orientation</h1>
     <p class="sub"><b>Built around practical logistics requirements and real-world project cargo considerations</b>, this module provides a structured guide to safely planning, coordinating and managing over-dimensional cargo (ODC) road movements in Oman — from initial cargo assessment and route surveys to clearance approvals, convoy execution, delivery and close-out.</p>
     <p class="sub more" hidden>It also addresses multiple-load and project cargo movements, covering route feasibility, transport equipment selection, permits, movement sequencing, resource allocation, operational dependencies, risk assessment and safety controls to ensure movements are executed safely and efficiently.</p>
@@ -529,12 +529,25 @@ aside .tbtn{margin-top:6px}
   <p class="tl-note">Durations are example lead times counted back from move day (D). Replace them with your own permit and approval lead times. Enter a planned move day to see calendar dates. Diamonds are go/no-go gates: do not start the next step until the gate is closed.</p>
 </section>
 <style>
+.tagrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}.tagrow .tag{margin:0}
+.hstart{flex:0 0 auto;font:700 14px var(--body);background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:6px;padding:8px 14px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.hstart:hover{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+
+@media print{.hstart{display:none}}
 #tr-panel .trgo{display:inline-block;font:600 13px var(--body);background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:4px;padding:6px 12px;text-decoration:none}
 #tr-panel .trgo:hover{border-color:var(--accent)}
 #tr-panel .trp{padding:14px 16px;display:grid;gap:10px}
 #tr-panel .trp-l{margin:0;max-width:110ch}
 #tr-panel .trp-m{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;counter-reset:m}
 #tr-panel .trp-m li{counter-increment:m;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:4px;background:var(--card);padding:6px 10px;font-size:13.5px}
+#tr-panel .trp-g{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+#tr-panel .trgo.big{font-size:14px;padding:8px 16px}
+#tr-panel .trp-pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--muted)}
+#tr-panel .trp-pr b{font:700 15px var(--display);color:var(--brand)}
+#tr-panel .trp-bar{width:160px;height:9px;border-radius:5px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+#tr-panel .trp-bar i{display:block;height:100%;background:var(--brand)}
+#tr-panel .trp-m li.ps{border-left-color:var(--accent);background:var(--chip)}
+#tr-panel .trp-m li.ps::after{content:" ✓";color:var(--brand);font-weight:700}
 #tr-panel .trp-m li::before{content:counter(m) "  ";font:700 12px var(--mono);color:var(--accent-ink)}
 </style>
 <section class="panel fold folded" id="tr-panel">
@@ -545,6 +558,7 @@ aside .tbtn{margin-top:6px}
   </div>
   <div class="trp">
     <p class="trp-l"><b>Learn it, practise it, prove it.</b> Each module gives the key points, real field scenarios with instant feedback, a hands-on exercise and a five-question check. Score 80% to unlock the next module; pass all eight for the ODC Move Readiness certificate. Progress is saved in your browser.</p>
+    <div class="trp-g"><div class="trp-pr" id="trp-pr"><span class="trp-bar"><i id="trp-fill" style="width:0%"></i></span><b id="trp-pct">0 of 8</b><span id="trp-txt">modules passed</span></div><a class="trgo big" id="tr-open2" href="ODC_Training_Mohan_Ekanathan.html">🎓 Open Training</a></div>
     <ol class="trp-m"><li>Cargo data &amp; pre-approval</li><li>Route survey &amp; overhead lines</li><li>Equipment selection &amp; axle loads</li><li>Stability &amp; tipping</li><li>Lashing &amp; securing</li><li>Permits &amp; escort</li><li>Site, crane &amp; release checks</li><li>Convoy execution &amp; contingency</li></ol>
   </div>
 </section>
@@ -1558,6 +1572,16 @@ new MutationObserver(()=>{if(isOpen()){if(!started){started=true;go(0,!RM);if(!R
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{es.forEach(e=>{if(!isOpen())return;if(!e.isIntersecting&&playing){autoPaused=true;setPlay(false);}else if(e.isIntersecting&&autoPaused){autoPaused=false;setPlay(true);}});},{threshold:.15}).observe(svg);
 })();
 </script>
-<script>(function(){const IN=!!(window.claude&&window.claude.use);const a=document.getElementById("tr-open");if(a&&IN){a.href="https://claude.ai/artifact/X9qocXFcHgN81Tg5E1yBtc";a.target="_blank";a.rel="noopener";}
+<script>(function(){const IN=!!(window.claude&&window.claude.use);["tr-open","tr-open2","hstart"].forEach(id=>{const a=document.getElementById(id);if(a&&IN){a.href="https://claude.ai/artifact/X9qocXFcHgN81Tg5E1yBtc";a.target="_blank";a.rel="noopener";}});
+const prog=()=>{let n=0,st=null;try{st=JSON.parse(localStorage.getItem("odc-training-v1")||"null");}catch(e){}
+  const lis=document.querySelectorAll("#tr-panel .trp-m li");
+  if(st&&st.m){for(let i=1;i<=8;i++){const ok=st.m[i]&&st.m[i].best>=4;if(ok)n++;if(lis[i-1])lis[i-1].classList.toggle("ps",!!ok);}}
+  const f=document.getElementById("trp-fill"),pc=document.getElementById("trp-pct"),tx=document.getElementById("trp-txt"),o2=document.getElementById("tr-open2"),hs=document.getElementById("hstart");if(!f)return;
+  f.style.width=Math.round(n/8*100)+"%";pc.textContent=n+" of 8";
+  const started=st&&st.m&&Object.keys(st.m).length>0;
+  tx.textContent=n===8?"modules passed. Certificate ready.":started?"modules passed ("+Math.round(n/8*100)+"%)":IN?"modules passed. The training opens in its own page and keeps its own progress there.":"modules passed. Your progress appears here once you start.";
+  if(o2)o2.textContent=n===8?"🎓 View certificate":started?"▶ Continue Training":"🎓 Open Training";
+  if(hs&&started&&n<8)hs.textContent="▶ Continue Training";};
+prog();addEventListener("focus",prog);addEventListener("storage",prog);
 const go=()=>{const m=/^#stage-([1-7])$/.exec(location.hash);if(m&&typeof focusStage==="function"){try{focusStage(+m[1]-1);}catch(e){}}};go();addEventListener("hashchange",go);})();</script>
 </body></html>
