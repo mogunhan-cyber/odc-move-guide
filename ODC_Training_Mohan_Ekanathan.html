@@ -286,6 +286,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .st-f span{font-size:13px;color:var(--muted)}
 .scd{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
 .scd svg{display:block;width:100%;height:auto}
+.newb{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.06em;background:var(--accent);color:#fff;border-radius:3px;padding:1px 5px;margin-right:6px;vertical-align:1px}
 .wm{font-size:14px;border-radius:4px;padding:8px 10px;background:var(--panel);border:1px dashed var(--accent)}
 .wm b{display:block;color:var(--accent-ink);font-size:13px}
 .bnav{padding-top:4px}
@@ -455,14 +456,14 @@ const MODS=[
   "An independent reviewer (marine warranty surveyor or engineer) checks the pack. Every comment gets a status code, a reply and the revision that closes it.",
   "Pre-move meeting: shipper, transporter and receiving site agree dates, timings and handover points.",
   "Approvals: client TEP, police escort permit, road authority, utility clearance, Journey Plan, night driving.",
-  "Sign-off <b>“Approved for Move”</b> closes the stage. Worked example: 226 t separator, 30.1 × 5.2 × 5.73 m, CoG 2.57 m above base."],
+  "Sign-off <b>“Approved for Move”</b> closes the stage. Worked example: 226 t ODC Unit A-82265, 30.1 × 5.2 × 5.73 m, CoG 2.57 m above base."],
  fig:"flow",cap:"The pre-approval chain. Each card closes before the next opens.",
  sc:[{q:"The vessel travels with its lifting frame bolted on. The vendor data sheet lists the vessel only: 226 t, 5.73 m high.",o:[
-   ["Proceed. The frame is light and the drawings already show the vessel.",0,"A frame or spreader that rides on the load adds height and weight. Leaving it out is a classic gap that breaks route clearances and axle checks."],
+   ["Proceed. The frame is light and the drawings already show the vessel.",0,"A frame or spreader that rides on the load adds height and weight. Leaving it out is a classic red flag that breaks route clearances and axle checks."],
    ["Add the frame's weight, height and CoG to the cargo data and re-run the calculations.",1,"Right. Every piece that travels is in the data, and the calculations and route clearances use the real loaded configuration."],
    ["Let the driver measure the height on move day.",0,"Too late. Clearances, permits and lashing are all set long before move day."]]},
   {q:"The reviewer's approval letter cites Rev 0 of the lashing drawing. The yard is lashing to Rev 1.",o:[
-   ["Move. The load has been approved.",0,"The approval covers Rev 0 only. A common gap: the approval refers to an older revision than the one used for the move."],
+   ["Move. The load has been approved.",0,"The approval covers Rev 0 only. A common red flag: the approval refers to an older revision than the one used for the move."],
    ["Ask the reviewer to confirm Rev 1 in writing before release.",1,"Right. Approval must match the revision used on the road, or the stage is not closed."],
    ["Lash to Rev 0 instead, without telling anyone.",0,"Rev 1 exists for a reason. Changes go through the reviewer, not around them."]]},
   {q:"The GA drawing says “approx. 220 t”. The weighbridge ticket shows 226 t.",o:[
@@ -495,7 +496,7 @@ const MODS=[
    ["Continue to a surveyed hold point clear of the line, then reassess and re-brief.",1,"Right. When conditions change (delay, darkness, grade), stop in a safe place, reassess and re-brief."],
    ["Lower the deck and wait under the line.",0,"Any jacking or stalling under a line is the risk. Move clear first."]]},
   {q:"After loading, the measured loaded height is 0.25 m more than the route survey assumed.",o:[
-   ["Ignore it. The survey had margin.",0,"“Height changed at loading” is a known gap. You do not know the margin until you re-check."],
+   ["Ignore it. The survey had margin.",0,"“Height changed at loading” is a known red flag. You do not know the margin until you re-check."],
    ["Re-check every line, bridge and sign crossing against the new height before release.",1,"Right. The measured height replaces the assumed one everywhere."],
    ["Deflate the tyres to win back the height.",0,"That changes the trailer set-up away from the approved drawing and calculation."]]}],
  acts:[{type:"calc",calc:"clear",title:"Clearance calculator",chal:{q:"Sag 8.5 m, loaded height 6.8 m, allowance 0.3 m, owner's minimum 1.5 m. Is the crossing a go?",o:[["Go, with 0.2 m to spare",0,"8.5 − 6.8 − 0.3 = 1.4 m, under the 1.5 m minimum."],["No-go: 0.1 m short of the minimum",1,"Right: 8.5 − (6.8 + 0.3) = 1.4 m clearance, 0.1 m below the owner's 1.5 m."],["Go, if the line is 33 kV",0,"Voltage sets the owner's minimum. Once set, the sum decides."]]}},
@@ -517,7 +518,7 @@ const MODS=[
   "Worked example: 226 t cargo + 68 t trailer = 294 t on 17 axle lines = 17.29 t per line, 8.64 t per axle."],
  fig:"axle",cap:"Gross load spread over axle lines. Utilisation is the load per line against the trailer's rated line capacity.",
  sc:[{q:"The HMT was booked before the route survey. The survey then finds a bridge rated well below the 294 t gross.",o:[
-   ["Keep the booking and cross slowly.",0,"Speed does not change a bridge rating. This is the gap “equipment fixed before the route survey”."],
+   ["Keep the booking and cross slowly.",0,"Speed does not change a bridge rating. This is the red flag “equipment fixed before the route survey”."],
    ["Re-plan: bridge owner assessment, another route or a different combination.",1,"Right. The route's tightest limit drives the equipment, not the other way round."],
    ["Cross with the escort cars on the bridge to spread the load.",0,"Bridges take one heavy load at a time, with traffic held."]]},
   {q:"A 6% grade near site. The prime mover's pull margin to start the full combination there is thin.",o:[
@@ -540,7 +541,7 @@ const MODS=[
  lead:"A tall, heavy load on a hydraulic trailer tips when lateral forces push its resultant outside the stability triangle. The calculation proves the margin.",
  points:["Agree criteria with the reviewer first: stability triangle, tipping load cases and minimum margins.",
   "Worked example: stability angle 9.31° against a minimum of 8°; tipping angle 12.08° (case A) and 9.55° (case B).",
-  "Include wind. Leaving wind out of tipping is a known gap.",
+  "Include wind. Leaving wind out of tipping is a known red flag.",
   "State design speed, wind speed and real turn radius. The speed used in the calc caps the road speed (example: 30 km/h lashing design speed).",
   "Check the loaded combination, not the cargo alone.",
   "Hydraulic suspension grouping (3-point or 4-point) changes the stability triangle; the set-up must match the calc."],
@@ -562,7 +563,7 @@ const MODS=[
   {q:"The calc's design speed is 30 km/h. The road limit is 60 km/h. Your limit?",o:["60 km/h","45 km/h","30 km/h or lower"],a:2,w:"Use the lowest of legal, engineering and client limits."},
   {q:"Which load is often wrongly left out of tipping checks?",o:["Wind","Fuel","Driver weight"],a:0,w:"“No wind case” is a common gap."},
   {q:"A higher CoG, same tipping edge, gives a…",o:["Larger stability angle","Smaller stability angle","Same angle"],a:1,w:"θ = atan(b ÷ h): higher h, smaller θ."},
-  {q:"What must the trailer's hydraulic grouping match?",o:["The approved calculation","The driver's preference","The previous job"],a:0,w:"Set-up from memory is a known gap."}]},
+  {q:"What must the trailer's hydraulic grouping match?",o:["The approved calculation","The driver's preference","The previous job"],a:0,w:"Set-up from memory is a known red flag."}]},
 
 {id:5,stage:4,title:"Lashing & securing",short:"Lashing",badge:"Lashing Pro",
  blurb:"Lash exactly to the approved drawing, prove restraint per direction, and keep checking.",
@@ -575,7 +576,7 @@ const MODS=[
   "Independent lashing survey: report, photos and certificates before release. On the road: checks at set intervals by road type (for example every 100 km on blacktop), recorded with km."],
  fig:"lash",cap:"Plan view: LS restrain fore and aft, CS restrain sideways, VL hold down.",
  sc:[{q:"The rigging supplier delivered 10 t belts for the CS positions. The drawing says chains.",o:[
-   ["Use the belts. Same SWL.",0,"The drawing and calculation asked for chains. “Belts where chains were asked” is a known gap."],
+   ["Use the belts. Same SWL.",0,"The drawing and calculation asked for chains. “Belts where chains were asked” is a known red flag."],
    ["Stop and get chains, or a reviewer-approved revision.",1,"Right. Any substitution goes back through the reviewer before lashing."],
    ["Double the belts.",0,"Unapproved and unproven. It still is not the drawing."]]},
   {q:"Two lashing points on the drawing do not exist on the real vessel.",o:[
@@ -583,10 +584,10 @@ const MODS=[
    ["Stop, inform the engineer and reviewer, and get a revised lashing drawing.",1,"Right. Drawings must use lashing points that exist."],
    ["Lash around the nozzles instead.",0,"Nozzles are not rated lashing points and can be damaged."]]},
   {q:"On the road the riggers re-tension chains at every stop but don't write anything down.",o:[
-   ["Fine. The work is done.",0,"Checks done but not recorded with km is a gap: nobody can prove the interval was kept."],
+   ["Fine. The work is done.",0,"Checks done but not recorded with km is a red flag: nobody can prove the interval was kept."],
    ["Record each check with km, findings and re-tension in the daily log.",1,"Right. Unrecorded checks did not happen, as far as anyone else can tell."],
    ["Only check at the end of the day.",0,"Intervals are set by road type and kept through the day."]]}],
- acts:[{type:"calc",calc:"lash",title:"Restraint per direction (simplified)",chal:{q:"Why not add up the SWL of all 18 chains (180 t) and call it the restraint?",o:[["It's fine; it's the total capacity",0,"Chains act in different directions; only the components in one direction resist that direction's force."],["Restraint is per direction: only lashings acting in that direction count, with their angle",1,"Right. The guide flags “sum of SWL” as a gap."],["Because belts don't count",0,"The issue is direction and angle, not the material."]]}},
+ acts:[{type:"calc",calc:"lash",title:"Restraint per direction (simplified)",chal:{q:"Why not add up the SWL of all 18 chains (180 t) and call it the restraint?",o:[["It's fine; it's the total capacity",0,"Chains act in different directions; only the components in one direction resist that direction's force."],["Restraint is per direction: only lashings acting in that direction count, with their angle",1,"Right. The guide flags “sum of SWL” as a red flag."],["Because belts don't count",0,"The issue is direction and angle, not the material."]]}},
   {type:"class",title:"Lashing survey: accept or reject?",a:"Accept",b:"Reject",items:[["Chains match the drawing in number, position and rating",0,"Matches the approved drawing."],["Friction mats missing under one saddle",1,"Mats and padding go at every contact point shown on the drawing."],["Certificates for all chains and binders on file",0,"Required before release."],["Loaded height not measured after lashing",1,"Height is measured and compared with the route survey."],["One CS chain swapped for a belt “temporarily”",1,"No substitutions without an approved revision."]]}],
  quiz:[{q:"How is lashing restraint shown?",o:["Sum of all SWL","Per direction","Per chain colour"],a:1,w:"Per direction: forward, rearward, sideways, vertical."},
   {q:"A lashing point on the drawing doesn't exist. You…",o:["Improvise","Stop and get a revised drawing","Skip that lashing"],a:1,w:"Drawings must match the real cargo."},
@@ -605,7 +606,7 @@ const MODS=[
   "All permits attached to the TEP before sign-off. Allow lead time (about 11 days in the guide's timeline)."],
  fig:"permit",cap:"The permit pack travels with the convoy: printed, in date, and matching the load on the trailer.",
  sc:[{q:"Departure morning. The police permit field in the TEP still says “to be added”.",o:[
-   ["Leave; it will arrive on the way.",0,"“Permit to be added” is a known gap. Without it the convoy is illegal."],
+   ["Leave; it will arrive on the way.",0,"“Permit to be added” is a known red flag. Without it the convoy is illegal."],
    ["No-go until the police permit is issued and on board.",1,"Right. All permits issued is a gate."],
    ["Leave without escort to save time.",0,"Escort is a permit condition, not an option."]]},
   {q:"The journey plan adds a night leg to make up time. There is no night driving approval.",o:[
@@ -616,7 +617,7 @@ const MODS=[
    ["Use it; the trailer is fine mechanically.",0,"Without a valid VOC the permit can be refused."],
    ["Renew the VOC or swap the trailer before applying.",1,"Right. Check VOC validity well before permit applications."],
    ["Put both trailers on one permit.",0,"Each trailer needs valid registration."]]}],
- acts:[{type:"class",title:"Permit pack: go or no-go?",a:"Go",b:"No-go",items:[["Exceptional load permit printed and in the cab",0,"Print and carry."],["Police escort permit says “to be added”",1,"Not issued means no move."],["Line owner's written clearance for each low line",0,"Required for every line needing it."],["Night leg planned, no night driving approval",1,"Night legs need approval."],["Escort vehicles match the permit's escort level",0,"The permit sets the escort; the convoy matches it."],["Trailer VOC expired",1,"Permit can be refused."]]}],
+ acts:[{type:"class",title:"Permit pack: go or no-go?",a:"Go",b:"No-go",items:[["Exceptional load permit printed and in the cab",0,"Print and carry."],["ROP escort permit says “to be added”",1,"Not issued means no move."],["Line owner's written clearance for each low line",0,"Required for every line needing it."],["Night leg planned, no night driving approval",1,"Night legs need approval."],["Escort vehicles match the permit's escort level",0,"The permit sets the escort; the convoy matches it."],["Trailer VOC expired",1,"Permit can be refused."]]}],
  quiz:[{q:"Oman example: who issues the exceptional load permit?",o:["Naql","The client","The shipper"],a:0,w:"Naql in the guide's Oman example, OMR 10 per axle load."},
   {q:"What sets the escort level?",o:["The load's width, length, height and overhang","The driver's experience","The weather"],a:0,w:"Escort level follows the dimensions."},
   {q:"A night leg needs…",o:["Only headlights","Night driving approval and lighting layout","Nothing extra"],a:1,w:"Night moves need approval and lighting."},
@@ -624,17 +625,18 @@ const MODS=[
   {q:"Why check trailer VOC early?",o:["Without it the permit can be refused","For insurance photos","It sets speed"],a:0,w:"A missing VOC blocks the permit."}]},
 
 {id:7,stage:7,title:"Site, crane & release checks",short:"Site & crane",badge:"Safe Release",
- blurb:"The site must be ready and the lift controlled; lashings come off only when the crane is ready.",
+ blurb:"The site must be ready and the lift controlled; lashings come off only when the cranes are ready.",
  lead:"Arrival is where many incidents happen: soft ground, an unapproved lift plan, or lashings released before the crane holds the load.",
  points:["Site readiness is a go/no-go: access works, compaction and obstructions have a named owner.",
   "A site marshal guides the load from the gate to a checked set-down point.",
   "Ground checked for axle and outrigger loads; mats or plates where needed. Outrigger pressure within mat rating.",
   "Approved site lift plan and named lifting party <b>before</b> the convoy leaves. Load-chart use within the plan.",
   "Arrive fully lashed. Crew release lashings in their own zones only when the crane is ready, then move clear of the lift zone.",
+  "<b>Tandem lift by slewing:</b> two cranes share the load, lift it clear of the parked trailer and slew together onto the foundation. Check the slew radius and that the swing path is clear first.",
   "Delivery report with photos and damage remarks before release; then permits closed and escorts released."],
- fig:"site",cap:"Release sequence: inspect, set up the crane, release by zone, clear, lift.",
+ fig:"site",cap:"Release sequence: inspect, set up the cranes, release by zone, clear, lift.",fig2:"swing",cap2:" Tandem lift by slewing, seen from above: Crane A and Crane B (about 50% each, slings to the end lugs) lift the load off the trailer and slew together (about 90° and 65°) onto the foundation beside the road. Taglines steady both ends and the crew stay outside the swing path.",
  sc:[{q:"The convoy arrives early. Riggers start removing chains while the crane is still setting up.",o:[
-   ["Fine, it saves time.",0,"“Lashing removed too early” is a known gap. The load is unrestrained on a trailer."],
+   ["Fine, it saves time.",0,"“Lashing removed too early” is a known red flag. The load is unrestrained on a trailer."],
    ["Stop. Lashings stay on until the crane is set, checked and ready to take the load.",1,"Right. Release comes after the crane is ready, zone by zone."],
    ["Remove half now, half later.",0,"Still unrestrained against movement."]]},
   {q:"The site lift plan is “being finalised” as the convoy is about to leave the yard.",o:[
@@ -642,7 +644,7 @@ const MODS=[
    ["Hold departure until the site lift plan is approved and the lifting party named.",1,"Right. This is part of site readiness."],
    ["Plan to lift with whatever crane is on site.",0,"Never improvise a heavy lift."]]},
   {q:"The receiving engineer wants to sign the delivery report from the office.",o:[
-   ["Accept it.",0,"Signing without inspecting the cargo is a known gap."],
+   ["Accept it.",0,"Signing without inspecting the cargo is a known red flag."],
    ["Inspect the cargo and lashing with photos, note damage, then sign.",1,"Right. Condition on arrival is recorded before release."],
    ["Sign it yourself for them.",0,"The receiving site signs its own inspection."]]}],
  acts:[{type:"order",title:"Order the arrival and release sequence",items:["Arrives fully lashed","Site inspection and ground check","Crane set-up, outriggers on mats, checks done","Crew release lashings in their own zones","Crew clear of the lift zone","Crane lifts to the foundation","Delivery report signed after inspection"]},
@@ -664,7 +666,7 @@ const MODS=[
   "Call tree tested before departure, including the line owner's emergency number; written follow-up within 24 hours."],
  fig:"convoy",cap:"Convoy order and spacing, as briefed at the toolbox talk.",
  sc:[{q:"The front escort keeps pulling ahead at 50 km/h; the load's limit is 30 km/h.",o:[
-   ["Let the load catch up.",0,"The escort drives faster than the load's speed: a known gap. The convoy must move as one."],
+   ["Let the load catch up.",0,"The escort drives faster than the load's speed: a known red flag. The convoy must move as one."],
    ["Radio the escort to hold the briefed speed and spacing; log it.",1,"Right. Everyone drives to the lowest limit briefed."],
    ["Speed up the load.",0,"Never exceed the engineering speed."]]},
   {q:"A tyre bursts on the loaded HMT. There is no jacking or support plan.",o:[
@@ -675,9 +677,9 @@ const MODS=[
    ["Keep going; it's close.",0,"Stop limits are set to be used."],
    ["Pull into the nearest listed waiting place, secure, and report.",1,"Right. Waiting places are listed with km in the TEP."],
    ["Stop on the carriageway.",0,"A stopped ODC on the road is a collision risk. Use a safe place."]]}],
- acts:[{type:"class",title:"Departure check: go or no-go?",a:"Go",b:"No-go",items:[["Toolbox talk signed by all crew and escorts",0,"Required."],["Walk-down item still open: one beacon not working",1,"Leaving with open items is a known gap."],["Riggers travelling with the convoy",0,"They check lashing on the road."],["Journey manager not rostered for the night stop",1,"Journey manager on duty day and night."],["Call tree numbers tested this morning",0,"Test before departure."]]},
-  {type:"order",title:"Order the incident call tree",items:["Driver","Journey manager","Transport contractor","Logistics provider","Client"]}],
- quiz:[{q:"Who leads the convoy in the guide's example?",o:["Rear escort","Police","The trailer"],a:1,w:"Police lead, pilot car, prime mover and trailer, rear escort."},
+ acts:[{type:"class",title:"Departure check: go or no-go?",a:"Go",b:"No-go",items:[["Toolbox talk signed by all crew and escorts",0,"Required."],["Walk-down item still open: one beacon not working",1,"Leaving with open items is a known red flag."],["Riggers travelling with the convoy",0,"They help the driver, who is responsible for the load, check the lashing on the road."],["Journey Manager not rostered for the night stop",1,"The Journey Manager is on duty day and night."],["Call tree numbers tested this morning",0,"Test before departure."]]},
+  {type:"order",title:"Order the incident call tree",items:["Driver","Journey Manager","Transport contractor","Logistics provider","Client"]}],
+ quiz:[{q:"Where are the ROP escorts in the guide's convoy?",o:["Front only","Front and rear","Rear only"],a:1,w:"ROP front and rear, with pilot cars either side of the prime mover and trailer."},
   {q:"Oman example (Art. 29) driver hours?",o:["12 h continuous","8 h continuous, then 8 h rest","No limit with escort"],a:1,w:"8 hours continuous driving, then 8 hours rest."},
   {q:"On a bridge…",o:["One heavy load at a time","Two loads to save time","Stop mid-span"],a:0,w:"Traffic held, one load at a time."},
   {q:"When is the call tree tested?",o:["After an incident","Before departure","Never"],a:1,w:"Numbers are tested before leaving."},
@@ -742,6 +744,98 @@ function mini(kind){const W=320,H=120;const g=`<rect width="${W}" height="${H}" 
   tyre:g+trk(90,100)+`<path d="M138 100l6-14 6 14 6-14 6 14" fill="none" style="stroke:var(--high)" stroke-width="3"/>`+t(240,40,1,12,"var(--high)")+"tyre burst</text>",
   storm:g+trk(90,100)+`<rect width="320" height="120" rx="4" style="fill:#d4a35a" opacity=".45"/>`+t(160,30,1,13,"#5a3a0a")+"visibility below stop limit</text>"};
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">${S[kind]||g}</svg>`;}
+
+/* ---- RASCI matrix: shared by the guide and the training ---- */
+const RASCI_COLS=[["TP","Transport Planner"],["TS","Transport Supervisor (on site)"],["JM","Journey Manager"],["CTM","Control Tower Manager"],["DR","Driver"],["LS","Lift Supervisor"],["RG","Riggers"],["HSE","HSE Officer"],["SV","Surveyor"],["CL","Client"],["MWS","MWS / engineer"],["AU","ROP / road authority / line owner"]];
+const RASCI_KEY=[["R","Responsible","does the work"],["A","Accountable","owns the result and signs it off; one per row"],["S","Support","provides people, equipment or help"],["C","Consulted","gives input before the work is done"],["I","Informed","told of the result"]];
+/* each row: [activity, {role:letter}]  "A/R" = accountable and does the work */
+const RASCI=[
+ ["1. Cargo Data",[
+  ["Cargo data sheet",{CL:"R",TP:"A",MWS:"C",TS:"I"}],
+  ["Choose transport equipment",{TP:"R",CL:"A",TS:"C",MWS:"C"}],
+  ["Overload & exceptional-load check",{TP:"R",MWS:"A",CL:"I",AU:"I"}],
+  ["Stability, tipping & lashing calc",{TP:"R",MWS:"A",CL:"I"}],
+  ["Engineering review & approval",{MWS:"R",CL:"A",TP:"S"}]]],
+ ["2. Drawings",[
+  ["Transport & lashing drawings",{TP:"R",MWS:"A",TS:"C",RG:"I",CL:"I"}],
+  ["Marking & lighting",{TP:"R",AU:"A",TS:"S",DR:"I"}]]],
+ ["3. Plans & Permits",[
+  ["Route survey",{SV:"S",HSE:"C",TP:"R",CL:"A",TS:"S",JM:"C",AU:"C"}],
+  ["Overhead line clearances",{SV:"S",HSE:"C",TP:"R",AU:"A",TS:"S",JM:"I"}],
+  ["TEP & hazard assessment",{HSE:"C",CTM:"C",TP:"R",CL:"A",TS:"C",JM:"C",LS:"C",MWS:"C",DR:"I"}],
+  ["Permits",{CTM:"I",TP:"R",AU:"A",TS:"I",JM:"I",CL:"I"}]]],
+ ["4. Loading & Lashing",[
+  ["Receive & inspect cargo",{SV:"S",HSE:"I",TS:"R",CL:"A",RG:"S",TP:"I"}],
+  ["Lift plan & loading",{HSE:"C",LS:"R",MWS:"A",TS:"S",RG:"S",TP:"C",CL:"I"}],
+  ["Lash to the drawing",{HSE:"I",TS:"R",MWS:"A",RG:"S",DR:"S",TP:"C"}],
+  ["Lashing survey & loaded height",{SV:"S",MWS:"R",CL:"A",TS:"S",DR:"I",TP:"I"}]]],
+ ["5. Release to Move",[
+  ["Crew: drivers, riggers & helpers",{TP:"R",CL:"A",TS:"C"}],
+  ["Axle assembly & trailer set-up",{TS:"R",TP:"A",DR:"S",RG:"S"}],
+  ["Go / no-go & toolbox talk",{HSE:"S",CTM:"I",TS:"R",CL:"A",JM:"S",DR:"S",RG:"S",AU:"C",TP:"I"}],
+  ["Journey management & daily log",{CTM:"S",HSE:"I",JM:"A/R",TP:"S",TS:"C",DR:"C",CL:"I",AU:"I"}],
+  ["Speed & driver hours",{CTM:"I",HSE:"C",DR:"R",TS:"A",JM:"C"}],
+  ["Lashing & trailer checks on the road",{HSE:"I",DR:"R",TS:"A",RG:"S",JM:"I"}],
+  ["Crossings, hold points & traffic",{HSE:"C",TS:"R",AU:"A",DR:"S",JM:"I",TP:"I"}],
+  ["Several loads together",{CTM:"C",TS:"R",CL:"A",JM:"C",DR:"I"}],
+  ["Movement & overnight stops",{CTM:"I",HSE:"C",TS:"A/R",DR:"S",JM:"C",AU:"C",CL:"I"}]]],
+ ["6. Contingency",[
+  ["Breakdown & tyre failure",{CTM:"I",HSE:"C",TS:"A/R",DR:"S",RG:"S",JM:"I",TP:"I"}],
+  ["Reload, overweight & transfer",{HSE:"C",CTM:"I",TS:"A/R",TP:"S",LS:"S",MWS:"C",CL:"I"}],
+  ["Sandstorm & high wind",{CTM:"I",HSE:"C",TS:"A/R",DR:"S",JM:"C",AU:"I",CL:"I"}],
+  ["Incident escalation",{HSE:"S",CTM:"S",TS:"R",CL:"A",JM:"S",TP:"I",AU:"I"}]]],
+ ["7. Arrival & Close-out",[
+  ["Site readiness & set-down",{HSE:"C",SV:"C",CL:"R",TS:"A",LS:"C",TP:"I"}],
+  ["Offloading",{HSE:"S",CL:"R",TS:"A",LS:"S",RG:"S",DR:"I"}],
+  ["Delivery report & close-out",{SV:"S",CTM:"I",TS:"R",CL:"A",DR:"S",TP:"I"}],
+  ["Lessons learned",{HSE:"C",CTM:"C",TP:"A/R",TS:"C",JM:"C",CL:"I"}]]]
+];
+const RASCI_QZ=[
+ ["Who is Responsible for the lashing and trailer checks on the road?",["Transport Planner","Driver","Client"],1,"The Driver is responsible for the load on the road and does every check, with the riggers' support. The Supervisor is accountable."],
+ ["Who is Accountable for journey management and the daily log?",["Journey Manager","Driver","MWS / engineer"],0,"The Journey Manager runs it and owns it (A/R), with the Planner's support."],
+ ["Who signs off the lift plan and loading?",["Lift Supervisor","MWS / engineer","Riggers"],1,"The Lift Supervisor leads the lift (R); the independent reviewer approves it (A)."],
+ ["Who supports the toolbox talk and offloading on safety?",["HSE Officer","Control Tower Manager","Surveyor"],0,"The HSE Officer supports (S) the toolbox talk and the offloading, and is consulted on the hazard assessment and lift plan."],
+ ["How many people are Accountable for one activity?",["Exactly one","One per company","As many as needed"],0,"One A per row. If two people own a result, nobody owns it."]
+];
+const RASCI_CSS=`.rx-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--fg)}
+.rx-key span{display:inline-flex;align-items:center;gap:6px}
+.rx-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;max-width:100%}
+.rx{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:13px}
+.rx th,.rx td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.rx thead th{position:sticky;top:0;background:var(--panel);font:700 12px var(--mono);color:var(--fg);cursor:help}
+.rx th.act,.rx td.act{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1;min-width:190px;font-weight:600;color:var(--fg);border-right:1px solid var(--line)}
+.rx thead th.act{z-index:2}
+.rx tr.stg td{background:var(--chip);font:700 12.5px var(--display);color:var(--brand);text-align:left;position:sticky;left:0}
+.rx .c{display:inline-block;min-width:26px;padding:2px 4px;border-radius:4px;font:700 12px var(--mono)}
+.rx .cR{background:var(--brand);color:var(--on-brand)}
+.rx .cA,.rx .cAR{background:var(--accent);color:#fff}
+.rx .cS{background:var(--chip);color:var(--fg);border:1px solid var(--line)}
+.rx .cC{color:var(--brand);border:1px dashed var(--brand)}
+.rx .cI{color:var(--muted)}
+.rx tbody tr:not(.stg):hover td{background:var(--chip)}
+.rx-who{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.rx-rules{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--fg)}
+.rx-rules li{margin:3px 0}
+@media(max-width:560px){.rx{min-width:780px;font-size:12px}.rx th.act,.rx td.act{min-width:120px;max-width:130px;white-space:normal;font-size:12px}.rx-hint{display:block!important}}
+.rx-hint{display:none;margin:0 0 6px;font-size:12px;color:var(--muted)}
+.rx-d{min-width:0;max-width:100%;overflow:hidden;border:2px solid var(--accent);border-radius:8px;padding:10px 14px;background:var(--panel)}
+.rx-d summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:1.02rem;color:var(--fg)}
+.rx-d[open] summary{margin-bottom:12px}
+.rx-sub{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.rx-q{display:grid;gap:10px}
+.rx-qi p{margin:0 0 6px;font-size:14px;color:var(--fg)}
+.rx-qi div{display:flex;flex-wrap:wrap;gap:6px}
+.rx-qi button{font:600 13px var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);cursor:pointer}
+.rx-qi button.ok{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.rx-qi button.no{border-color:var(--accent);color:var(--accent)}
+.rx-qi .rx-fb{margin:6px 0 0;font-size:13px;color:var(--muted)}`;
+function rasciCell(v){if(!v)return"";const k=v.replace("/","");return `<span class="c c${k}">${v}</span>`;}
+function rasciKeyHTML(){return `<div class="rx-key">${RASCI_KEY.map(k=>`<span>${rasciCell(k[0])}<b>${k[1]}</b> ${k[2]}</span>`).concat([`<span>${rasciCell("A/R")}<b>Accountable and responsible</b></span>`]).join("")}</div>`;}
+function rasciTableHTML(){
+  const h=`<thead><tr><th class="act" scope="col">Activity</th>${RASCI_COLS.map(c=>`<th scope="col" title="${c[1]}">${c[0]}</th>`).join("")}</tr></thead>`;
+  const b=RASCI.map(s=>`<tr class="stg"><td colspan="${RASCI_COLS.length+1}">${s[0]}</td></tr>`+s[1].map(r=>`<tr><td class="act">${r[0]}</td>${RASCI_COLS.map(c=>`<td>${rasciCell(r[1][c[0]])}</td>`).join("")}</tr>`).join("")).join("");
+  return `<p class="rx-hint">Swipe the table sideways to see every role.</p><div class="rx-wrap"><table class="rx">${h}<tbody>${b}</tbody></table></div><p class="rx-who">${RASCI_COLS.map(c=>`<b>${c[0]}</b> ${c[1]}`).join(" · ")}</p>`;}
+function rasciStyle(){if(document.getElementById("rx-css"))return;const s=document.createElement("style");s.id="rx-css";s.textContent=RASCI_CSS;document.head.appendChild(s);}
 
 {
 /* ---- links: artifact URLs inside claude.ai, relative files when self-hosted ---- */
@@ -808,8 +902,11 @@ function dash(){
      return `<button type="button" class="mc${p?" pass":""}${u?"":" lock"}" data-m="${m.id}" ${u?"":'aria-disabled="true"'}><span class="mn">MODULE ${m.id} ${p?'<span class="pill ok">Passed</span>':u?"":'<span class="pill">Locked</span>'}</span><h3>${m.title}</h3><p>${m.blurb}</p>
        <span class="st"><span>Scenarios <b>${nsc}/${m.sc.length}</b></span><span>Practice <b>${nac}/${m.acts.length}</b></span><span>Check <b>${s.best?s.best+"/5":"–"}</b></span></span></button>`;}).join("")}</div>
    <div><h3 style="margin:0 0 8px;font:700 1.05rem var(--display)">Badges</h3>${badgesHtml()}</div>
+   <details class="rx-d" id="rx-d"><summary><b>RASCI: who does what at each step</b> <span class="newb">NEW</span><span class="rx-sub">Responsible, Accountable, Support, Consulted, Informed. Tap to open.</span></summary>${rasciKeyHTML()}${rasciTableHTML()}
+    <h4 style="margin:14px 0 6px;font:700 .98rem var(--display)">Quick RASCI check (not scored)</h4><div class="rx-q">${RASCI_QZ.map((q,i)=>`<div class="rx-qi" data-i="${i}"><p><b>${i+1}.</b> ${q[0]}</p><div>${q[1].map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="rx-fb" aria-live="polite"></p></div>`).join("")}</div></details>
    <div class="confirm" id="rs"><button type="button" id="reset">Reset my progress</button></div>
   </div></section>`;
+  rasciStyle();app.querySelectorAll(".rx-qi").forEach(d=>{const q=RASCI_QZ[+d.dataset.i];d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q[2];d.querySelectorAll("button").forEach(x=>x.classList.remove("ok","no"));b.classList.add(ok?"ok":"no");d.querySelector(".rx-fb").textContent=(ok?"✓ Right. ":"✗ Not quite. ")+q[3];});});
   app.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{const id=+b.dataset.m;if(unlocked(id))location.hash="m"+id;else{b.querySelector("p").textContent="Pass Module "+(id-1)+" with 4 of 5 to unlock this module.";}});
   const c=document.getElementById("cont");if(c)c.onclick=()=>{location.hash="m"+next.id;};
   document.getElementById("startbtn").onclick=()=>{location.hash=next?"m"+next.id:"cert";};
@@ -865,7 +962,7 @@ function figLash(dir){const W=620,H=250;let h=`<rect width="${W}" height="${H}" 
   h+=`<text x="20" y="30" font-size="13" font-weight="700" style="fill:var(--fg)">LS longitudinal</text><text x="${W/2}" y="30" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--brand)">CS cross &amp; transverse</text><text x="${W-20}" y="30" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--high)">VL belts</text>`;
   h+=`<path d="M300 232H220" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#ar)"/><text x="310" y="236" font-size="12" style="fill:var(--muted)">direction of travel</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Lashing plan view">${defs()}${h}</svg>`;}
-function figPermit(){const D=["Exceptional load permit","Police escort permit","Road authority","Line owner clearances","Night driving approval","Trailer VOC"];
+function figPermit(){const D=["Exceptional load permit","ROP escort permit","Road authority","Line owner clearances","Night driving approval","Trailer VOC"];
   let h=`<rect width="620" height="200" style="fill:var(--card)"/>`;D.forEach((t,i)=>{const x=20+(i%3)*200,y=20+Math.floor(i/3)*92;
     h+=`<rect x="${x}" y="${y}" width="180" height="76" rx="4" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><path d="M${x+150} ${y}l30 0v26h-30z" style="fill:var(--chip)"/><circle cx="${x+22}" cy="${y+26}" r="11" style="fill:var(--brand)"/><path d="M${x+16} ${y+26}l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5"/><text x="${x+40}" y="${y+31}" font-size="13" font-weight="600" style="fill:var(--fg)">${t.split(" ").slice(0,2).join(" ")}</text><text x="${x+40}" y="${y+50}" font-size="13" font-weight="600" style="fill:var(--fg)">${t.split(" ").slice(2).join(" ")}</text><path d="M${x+14} ${y+62}h150" style="stroke:var(--line)"/>`;});
   return `<svg viewBox="0 0 620 200" role="img" aria-label="Permit pack">${h}</svg>`;}
@@ -873,12 +970,28 @@ function figSite(){const S=["Arrive lashed","Inspect & ground","Crane ready","Re
   let h=`<rect width="620" height="150" style="fill:var(--card)"/><path d="M40 75H580" style="stroke:var(--line)" stroke-width="6"/>`;
   S.forEach((t,i)=>{const x=60+i*125;h+=`<circle cx="${x}" cy="75" r="22" style="fill:${i===3?"var(--accent)":"var(--brand)"}"/><text x="${x}" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${i+1}</text><text x="${x}" y="${i%2?128:36}" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--fg)">${t}</text>`;});
   return `<svg viewBox="0 0 620 150" role="img" aria-label="Release sequence">${h}</svg>`;}
-function figConvoy(){const V=[["Police",50,"var(--c-blue)",70],["Pilot car",170,"var(--c-amber)",70],["Prime mover + trailer",300,"var(--brand)",200],["Rear escort",540,"var(--c-amber)",70]];
+function figConvoy(){const V=[["ROP",14,"var(--c-blue)",62],["Pilot",104,"var(--c-amber)",62],["Prime mover + trailer",200,"var(--brand)",220],["Pilot",456,"var(--c-amber)",62],["ROP",546,"var(--c-blue)",62]];
   let h=`<rect width="640" height="150" style="fill:var(--card)"/><rect y="88" width="640" height="34" style="fill:var(--chip)"/><path d="M0 105H640" style="stroke:#fff" stroke-dasharray="16 12" stroke-width="2"/>`;
   V.slice().reverse().forEach(([t,x,c,w])=>{h+=`<rect x="${x}" y="68" width="${w}" height="22" rx="4" style="fill:${c}"/><circle cx="${x+12}" cy="92" r="7" style="fill:var(--fg)"/><circle cx="${x+w-12}" cy="92" r="7" style="fill:var(--fg)"/><text x="${x+w/2}" y="56" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--fg)">${t}</text>`;});
-  h+=`<path d="M630 140H520" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#ar)"/><text x="10" y="142" font-size="12" style="fill:var(--muted)">← direction of travel: police lead, rear escort last</text>`;
+  h+=`<path d="M630 140H520" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#ar)"/><text x="10" y="142" font-size="12" style="fill:var(--muted)">← direction of travel: ROP escort front and rear, pilot cars either side of the load</text>`;
   return `<svg viewBox="0 0 640 150" role="img" aria-label="Convoy order">${defs()}${h}</svg>`;}
-const FIG={flow:figFlow,line:()=>figLine(),axle:()=>figAxle(),tip:()=>figTip(),lash:()=>figLash(),permit:figPermit,site:figSite,convoy:figConvoy};
+function figSwing(){const s=7.6,X0=253,Y0=268,P=(x,y)=>[X0+x*s,Y0-y*s],CP=[[-18,11],[38,11]],L=12;
+  const f=n=>n.toFixed(1),ld=(cx,cy,dash)=>{const [x,y]=P(cx-15,cy+2.3);return `<rect x="${f(x)}" y="${f(y)}" width="${f(30*s)}" height="${f(4.6*s)}" rx="${f(2.3*s)}" style="fill:${dash?"none":"var(--panel)"};stroke:var(--fg)" stroke-width="2"${dash?' stroke-dasharray="6 4" opacity=".6"':""}/>`;};
+  let h=`<rect width="620" height="300" style="fill:var(--card)"/><rect x="0" y="${f(P(0,4)[1])}" width="620" height="${f(8*s)}" style="fill:var(--chip)"/><text x="612" y="${f(Y0+22)}" text-anchor="end" font-size="11.5" style="fill:var(--muted)">site road</text>`;
+  const [fx,fy]=P(2,25);h+=`<rect x="${f(fx)}" y="${f(fy)}" width="${f(24*s)}" height="${f(6*s)}" style="fill:var(--line);stroke:var(--fg)" stroke-width="1"/><text x="${f(P(14,0)[0])}" y="${f(fy-6)}" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--fg)">Foundation</text>`;
+  const [tx,ty]=P(-16,1.8);h+=`<rect x="${f(tx)}" y="${f(ty)}" width="${f(32*s)}" height="${f(3.6*s)}" rx="2" style="fill:var(--muted)" opacity=".55"/><rect x="${f(P(16.4,0)[0])}" y="${f(P(0,1.4)[1])}" width="${f(8.6*s)}" height="${f(2.8*s)}" rx="3" style="fill:var(--brand)"/>`;
+  h+=ld(0,0,true)+ld(14,22,false);
+  const [a0,a1]=[P(0,0),P(14,22)];h+=`<path d="M${f(a0[0])},${f(a0[1]-20)}Q${f((a0[0]+a1[0])/2+30)},${f((a0[1]+a1[1])/2)} ${f(a1[0])},${f(a1[1]+22)}" fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#ar)"/>`;
+  CP.forEach((c,i)=>{const sd=i?1:-1,[cx,cy]=P(c[0],c[1]),h0=P(sd*L,0),h1=P(14+sd*L,22);
+    h+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(7*s)}" fill="none" style="stroke:var(--high)" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+    h+=`<path d="M${f(cx)},${f(cy)}L${f(h0[0])},${f(h0[1])}" style="stroke:var(--c-amber)" stroke-width="5" stroke-linecap="round" opacity=".4"/><path d="M${f(cx)},${f(cy)}L${f(h1[0])},${f(h1[1])}" style="stroke:var(--c-amber)" stroke-width="6" stroke-linecap="round"/>`;
+    h+=`<rect x="${f(cx-7*s)}" y="${f(cy-2*s)}" width="${f(14*s)}" height="${f(4*s)}" rx="3" style="fill:var(--c-amber);stroke:var(--fg)" stroke-width="1"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(2*s)}" style="fill:var(--fg)"/>`;
+    h+=[h0,h1].map((q,k)=>`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4.5" style="fill:var(--fg)"${k?"":' opacity=".45"'}/>`).join("");
+    h+=`<text x="${f(cx)}" y="${f(cy+2*s+16)}" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--fg)">Crane ${i?"B":"A"}</text><text x="${f(cx)}" y="${f(cy+2*s+30)}" text-anchor="middle" font-size="11" style="fill:var(--muted)">slews ~${i?65:90}° · ~50% load</text>`;});
+  [-1,1].forEach(sd=>{const e=P(14+sd*15,22),c=P(14+sd*18,17);h+=`<path d="M${f(e[0])},${f(e[1])}L${f(c[0])},${f(c[1])}" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${f(c[0])}" cy="${f(c[1])}" r="5" style="fill:var(--accent)"/>`;});
+  h+=`<text x="10" y="20" font-size="12.5" font-weight="700" style="fill:var(--fg)">Top view</text><text x="10" y="36" font-size="11.5" style="fill:var(--muted)">dashed = start on trailer · solid = over foundation · red rings = tail-swing zones</text>`;
+  return `<svg viewBox="0 0 620 300" role="img" aria-label="Top view of a tandem slew: two cranes lift the load from the trailer and slew it onto the foundation">${defs()}${h}</svg>`;}
+const FIG={flow:figFlow,line:()=>figLine(),axle:()=>figAxle(),tip:()=>figTip(),lash:()=>figLash(),permit:figPermit,site:figSite,swing:figSwing,convoy:figConvoy};
 
 /* ---- hazard scenes ---- */
 function sceneRoute(){let h=`<rect width="900" height="320" style="fill:var(--card)"/><path d="M0 250H900V320H0Z" style="fill:var(--chip)"/>`;
@@ -938,7 +1051,7 @@ function modPage(id){const m=MODS.find(x=>x.id===id);if(!m||!unlocked(id)){locat
   app.innerHTML=`<section class="panel"><div class="phead"><div class="mhead"><div><span class="mn">MODULE ${m.id} OF 8 · ${m.badge.toUpperCase()} BADGE</span><h2>${m.title}</h2></div></div>
    <div class="tools"><button type="button" id="home">◀ All modules</button>${id>1?`<button type="button" id="prev">◀ Module ${id-1}</button>`:""}${id<8?`<button type="button" id="next" ${unlocked(id+1)?"":"disabled title='Pass this module to unlock'"}>Module ${id+1} ▶</button>`:""}</div></div>
    <div class="tr-body">
-   <div class="sec"><h3><span class="k">1</span>Learn</h3><div class="in"><div class="learn"><div><p class="lead">${m.lead}</p><ul>${m.points.map(p=>`<li>${p}</li>`).join("")}</ul></div><figure class="fig" style="margin:0">${FIG[m.fig]()}<figcaption>${m.cap}</figcaption></figure></div>${guideLink(m.stage)}</div></div>
+   <div class="sec"><h3><span class="k">1</span>Learn</h3><div class="in"><div class="learn"><div><p class="lead">${m.lead}</p><ul>${m.points.map(p=>`<li>${p}</li>`).join("")}</ul></div><div style="display:grid;gap:12px;align-content:start"><figure class="fig" style="margin:0">${FIG[m.fig]()}<figcaption>${m.cap}</figcaption></figure>${m.fig2?`<figure class="fig" style="margin:0">${FIG[m.fig2]()}<figcaption><span class="newb">NEW</span>${m.cap2}</figcaption></figure>`:""}</div></div>${guideLink(m.stage)}</div></div>
    <div class="sec"><h3><span class="k">2</span>Field scenarios<span class="r" id="scn">${nsc()} of ${m.sc.length} solved</span></h3><div class="in"><div class="scs">${m.sc.map((x,i)=>scHtml(Object.assign({d:SCX[id-1][i][0],m:SCX[id-1][i][1]},x),"SCENARIO "+(i+1),"sc"+i,s.sc[i])).join("")}</div></div></div>
    ${m.acts.map((a,i)=>`<div class="sec"><h3><span class="k">${3+i}</span>${a.title}<span class="r" id="acr${i}">${s.act[i]?"✓ Done":""}</span></h3><div class="in" id="act${i}"></div></div>`).join("")}
    <div class="sec"><h3><span class="k">${3+m.acts.length}</span>Quick check<span class="r">Pass mark 4 of 5 (80%) · best ${s.best?s.best+"/5":"–"}</span></h3><div class="in" id="quiz"></div></div>
