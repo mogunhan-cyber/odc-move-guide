@@ -519,7 +519,7 @@ const MODS=[
   "Repeat axle group loads with the CoG shifted forward, back and sideways. No group over its limit.",
   "Pull on the steepest grade must be below the pull available, with margin, or plan a pusher or second prime mover.",
   "Record the choice with reasons and supplier confirmation.",
-  "Worked example: 226 t cargo + 68 t trailer = 294 t on 17 axle lines = 17.29 t per line, 8.64 t per axle."],
+  "Worked example: 226 t cargo + 68 t trailer = 294 t on 17 axle lines = 17.29 t per line, 8.64 t per axle. That is 54% of the 32 t rated per line."],
  fig:"axle",cap:"Gross load spread over axle lines. Utilisation is the load per line against the trailer's rated line capacity.",
  sc:[{q:"The HMT was booked before the route survey. The survey then finds a bridge rated well below the 294 t gross.",o:[
    ["Keep the booking and cross slowly.",0,"Speed does not change a bridge rating. This is the red flag “equipment fixed before the route survey”."],
@@ -629,19 +629,19 @@ const MODS=[
   {q:"Why check trailer VOC early?",o:["Without it the permit can be refused","For insurance photos","It sets speed"],a:0,w:"A missing VOC blocks the permit."}]},
 
 {id:7,stage:7,title:"Site, crane & release checks",short:"Site & crane",badge:"Safe Release",
- blurb:"The site must be ready and the lift controlled; lashings come off only when the cranes are ready.",
+ blurb:"The site must be ready and the lift controlled; lashings come off only after the cranes have taken up the weight.",
  lead:"Arrival is where many incidents happen: soft ground, an unapproved lift plan, or lashings released before the crane holds the load.",
  points:["Site readiness is a go/no-go: access works, compaction and obstructions have a named owner.",
   "A site marshal guides the load from the gate to a checked set-down point.",
   "Ground checked for axle and outrigger loads; mats or plates where needed. Outrigger pressure within mat rating.",
   "Approved site lift plan and named lifting party <b>before</b> the convoy leaves. Load-chart use within the plan.",
-  "Arrive fully lashed. Crew release lashings in their own zones only when the crane is ready, then move clear of the lift zone.",
+  "Arrive fully lashed. Fit the slings and let the cranes take up the weight first. Then the crew release lashings in their own zones and move clear of the lift zone.",
   "<b>Tandem lift by slewing:</b> two cranes share the load, lift it clear of the parked trailer and slew together onto the foundation. Check the slew radius and that the swing path is clear first.",
   "Delivery report with photos and damage remarks before release; then permits closed and escorts released."],
- fig:"site",cap:"Release sequence: inspect, set up the cranes, release by zone, clear, lift.",fig2:"swing",cap2:" Tandem lift by slewing, seen from above: Crane A and Crane B (about 50% each, slings to the end lugs) lift the load off the trailer and slew together (about 90° and 65°) onto the foundation beside the road. Taglines steady both ends and the crew stay outside the swing path.",
+ fig:"site",cap:"Release sequence: inspect, set up the cranes, fit the slings and take up the weight, release by zone, clear, lift.",fig2:"swing",cap2:" Tandem lift by slewing, seen from above: Crane A and Crane B (about 50% each, slings to the end lugs) lift the load off the trailer and slew together (about 90° and 65°) onto the foundation beside the road. Taglines steady both ends and the crew stay outside the swing path.",
  sc:[{q:"The convoy arrives early. Riggers start removing chains while the crane is still setting up.",o:[
    ["Fine, it saves time.",0,"“Lashing removed too early” is a known red flag. The load is unrestrained on a trailer."],
-   ["Stop. Lashings stay on until the crane is set, checked and ready to take the load.",1,"Right. Release comes after the crane is ready, zone by zone."],
+   ["Stop. Lashings stay on until the crane is set, checked and has taken up the weight.",1,"Right. Release comes after the crane has the weight, zone by zone."],
    ["Remove half now, half later.",0,"Still unrestrained against movement."]]},
   {q:"The site lift plan is “being finalised” as the convoy is about to leave the yard.",o:[
    ["Leave; it'll be ready on arrival.",0,"A loaded trailer waiting at site for a lift plan is a parked hazard."],
@@ -651,9 +651,9 @@ const MODS=[
    ["Accept it.",0,"Signing without inspecting the cargo is a known red flag."],
    ["Inspect the cargo and lashing with photos, note damage, then sign.",1,"Right. Condition on arrival is recorded before release."],
    ["Sign it yourself for them.",0,"The receiving site signs its own inspection."]]}],
- acts:[{type:"order",title:"Order the arrival and release sequence",items:["Arrives fully lashed","Site inspection and ground check","Crane set-up, outriggers on mats, checks done","Crew release lashings in their own zones","Crew clear of the lift zone","Crane lifts to the foundation","Delivery report signed after inspection"]},
+ acts:[{type:"order",title:"Order the arrival and release sequence",items:["Arrives fully lashed","Site inspection and ground check","Crane set-up, outriggers on mats, checks done","Slings fitted, cranes take up the weight","Crew release lashings in their own zones","Crew clear of the lift zone","Crane lifts to the foundation","Delivery report signed after inspection"]},
   {type:"hot",scene:"site",title:"Spot the hazards on this site",hs:[[318,286,"Outrigger on bare sand: no mat or plate under it"],[520,268,"Person inside the lift zone, under the boom"],[690,258,"Chain released while the slings are still slack: the crane has not taken the load"],[880,240,"No barrier: the lift zone is not cordoned"]]}],
- quiz:[{q:"When do lashings come off?",o:["At the gate","When the crane is set and ready, zone by zone","Overnight"],a:1,w:"Release follows crane readiness."},
+ quiz:[{q:"When do lashings come off?",o:["At the gate","After the crane has taken up the weight, zone by zone","Overnight"],a:1,w:"The load must never be free of both the lashings and the crane."},
   {q:"Who guides the load from the gate?",o:["A site marshal","Any helper","The police"],a:0,w:"A named marshal to a checked set-down point."},
   {q:"Outrigger pressure must be…",o:["Within the mat rating","Above the mat rating","Ignored on hard sand"],a:0,w:"Check pressure against the mat or ground."},
   {q:"When must the site lift plan be approved?",o:["Before the convoy leaves","On arrival","After the lift"],a:0,w:"Site readiness is checked before departure."},
@@ -970,7 +970,7 @@ function figPermit(){const D=["Exceptional load permit","ROP escort permit","Roa
   let h=`<rect width="620" height="200" style="fill:var(--card)"/>`;D.forEach((t,i)=>{const x=20+(i%3)*200,y=20+Math.floor(i/3)*92;
     h+=`<rect x="${x}" y="${y}" width="180" height="76" rx="4" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><path d="M${x+150} ${y}l30 0v26h-30z" style="fill:var(--chip)"/><circle cx="${x+22}" cy="${y+26}" r="11" style="fill:var(--brand)"/><path d="M${x+16} ${y+26}l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5"/><text x="${x+40}" y="${y+31}" font-size="13" font-weight="600" style="fill:var(--fg)">${t.split(" ").slice(0,2).join(" ")}</text><text x="${x+40}" y="${y+50}" font-size="13" font-weight="600" style="fill:var(--fg)">${t.split(" ").slice(2).join(" ")}</text><path d="M${x+14} ${y+62}h150" style="stroke:var(--line)"/>`;});
   return `<svg viewBox="0 0 620 200" role="img" aria-label="Permit pack">${h}</svg>`;}
-function figSite(){const S=["Arrive lashed","Inspect & ground","Crane ready","Release by zone","Clear & lift"];
+function figSite(){const S=["Arrive lashed","Inspect & ground","Cranes take weight","Release by zone","Clear & lift"];
   let h=`<rect width="620" height="150" style="fill:var(--card)"/><path d="M40 75H580" style="stroke:var(--line)" stroke-width="6"/>`;
   S.forEach((t,i)=>{const x=60+i*125;h+=`<circle cx="${x}" cy="75" r="22" style="fill:${i===3?"var(--accent)":"var(--brand)"}"/><text x="${x}" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${i+1}</text><text x="${x}" y="${i%2?128:36}" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--fg)">${t}</text>`;});
   return `<svg viewBox="0 0 620 150" role="img" aria-label="Release sequence">${h}</svg>`;}
@@ -1021,7 +1021,7 @@ const CALC={
  clear:{f:[["sag","Lowest sag height of the line (m)",8.5,.1],["h","Measured loaded height (m)",6.8,.01],["al","Allowance: bounce, camber, hot-day sag (m)",.3,.05],["mad","Line owner's minimum clearance (m)",2,.1]],
   run:v=>{const c=v.sag-v.h-v.al-v.mad;return {fig:figLine(v),res:[["Clearance to line",f2(v.sag-v.h-v.al,2)+" m"],["Owner's minimum",f2(v.mad,2)+" m"],["Margin",f2(c,2)+" m"]],v:c>=.3?["ok","Clear. Keep the line owner's written clearance on board."]:c>=0?["amb","Tight. Clear on paper; spotters and the line owner present, crawl speed."]:["no","No-go. Isolation, a raised line or another route, with the line owner."]};},
   note:"Use the line owner's written figure for the minimum. Example values only."},
- axle:{f:[["cargo","Cargo weight (t)",226,1],["tr","Trailer self weight (t)",68,1],["lines","Axle lines",17,1],["apl","Axles per line",2,1],["cap","Rated capacity per line (t, from the trailer data)",41.7,.1]],
+ axle:{f:[["cargo","Cargo weight (t)",226,1],["tr","Trailer self weight (t)",68,1],["lines","Axle lines",17,1],["apl","Axles per line",2,1],["cap","Rated capacity per line (t, from the trailer data)",32,.1]],
   run:v=>{const g=v.cargo+v.tr,pl=g/Math.max(1,v.lines),u=pl/v.cap*100;return {fig:figAxle(v),res:[["Gross on axles",f2(g,0)+" t"],["Per axle line",f2(pl,2)+" t"],["Per axle",f2(pl/Math.max(1,v.apl),2)+" t"],["Utilisation",f2(u,1)+"%"]],
    v:u>100?["no","Over the rated line capacity. More axle lines or a different trailer."]:g>46?["amb",`Within trailer capacity, but ${f2(g,0)} t is over 46 t: an exceptional load permit is needed (Oman example, Art. 24).`]:["ok","Within capacity and the 46 t legal gross (Oman example)."]};},
   note:"Rated capacity varies by trailer, speed and tyre: use the supplier's data. Worked example: 41.5% normal use."},
@@ -1104,7 +1104,7 @@ function quiz(m){const box=document.getElementById("quiz"),s=ms(m.id);
     Q.forEach(({q},i)=>{const v=+box.querySelector(`input[name=qq${i}]:checked`).value,r=v===q.a;if(r)n++;const el=document.getElementById("q"+i);el.classList.add(r?"right":"wrong");
       el.querySelector(".fbw").innerHTML=`<div class="fb${r?"":" bad"}"><b>${r?"✅ Correct":"❌ Answer: "+q.o[q.a]}</b>${q.w}</div>`;el.querySelectorAll("input").forEach(x=>x.disabled=true);});
     const was=passed(m.id);s.best=Math.max(s.best||0,n);save();const pass=n>=4;
-    document.querySelector(".qres").innerHTML=`<span class="pill ${pass?"ok":"no"}">${n} of 5 · ${n*20}%</span><span>${pass?(was?"Passed again.":`Passed. <b>${m.badge}</b> badge earned${m.id<8?" and Module "+(m.id+1)+" unlocked":""}.`):"Not yet: 4 of 5 needed. Review the feedback and try again."}</span>${pass&&m.id<8?`<button type="button" class="primary" id="qnext">Go to Module ${m.id+1} ▶</button>`:""}${pass&&m.id===8?`<button type="button" class="primary" id="qcert">Get your certificate ▶</button>`:""}<button type="button" id="qagain">${pass?"Retake":"Try again"}</button>`;
+    box.querySelector(".qres").innerHTML=`<span class="pill ${pass?"ok":"no"}">${n} of 5 · ${n*20}%</span><span>${pass?(was?"Passed again.":`Passed. <b>${m.badge}</b> badge earned${m.id<8?" and Module "+(m.id+1)+" unlocked":""}.`):"Not yet: 4 of 5 needed. Review the feedback and try again."}</span>${pass&&m.id<8?`<button type="button" class="primary" id="qnext">Go to Module ${m.id+1} ▶</button>`:""}${pass&&m.id===8?`<button type="button" class="primary" id="qcert">Get your certificate ▶</button>`:""}<button type="button" id="qagain">${pass?"Retake":"Try again"}</button>`;
     const g=document.getElementById("qnext");if(g)g.onclick=()=>{location.hash="m"+(m.id+1);};const c=document.getElementById("qcert");if(c)c.onclick=()=>{location.hash="cert";};
     document.getElementById("qagain").onclick=()=>quiz(m);const nx=document.getElementById("next");if(nx&&unlocked(m.id+1)){nx.disabled=false;nx.removeAttribute("title");}const bn=document.getElementById("bnext");if(bn&&pass){bn.classList.remove("lk");bn.textContent=m.id<8?"Next: Module "+(m.id+1)+" ▶":"Certificate ▶";}};}
 
