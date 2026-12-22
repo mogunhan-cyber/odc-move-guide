@@ -238,7 +238,7 @@ aside .tbtn{margin-top:6px}
 .rc-chart .nm{font-size:10.5px;fill:var(--muted)}
 .rc-chart .rowlbl{font:600 10.5px var(--mono);fill:var(--muted)}
 .map-land{fill:var(--panel);stroke:var(--line);stroke-width:.8}
-.map-oman{fill:var(--chip);stroke:var(--brand);stroke-width:1.2}
+.map-sel{fill:var(--chip);stroke:var(--brand);stroke-width:1.2}
 .map-sea{fill:color-mix(in srgb,var(--c-blue) 16%,var(--panel))}
 .map-ctry{font:600 10px var(--body);fill:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .map-route{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
@@ -437,7 +437,7 @@ svg text{font-family:var(--body)}
     <p class="cav"><b>Disclaimer</b></p>
     <p>This guide and simulator are provided for general educational, informational and planning purposes only. They do not constitute professional engineering advice, technical certification, route approval, operational authorization or a substitute for a project-specific transport engineering assessment.</p>
     <p>All information, calculations, illustrations, process flows, indicative speeds, clearances, intervals, durations and simulator outputs are examples only. They must not be relied upon as final operational instructions or used to authorize an actual transport movement without independent verification by competent and appropriately qualified professionals.</p>
-    <p>Every over-dimensional or heavy cargo movement must be independently assessed against applicable legislation, traffic regulations, police and road authority requirements, permit conditions, engineering assessments, manufacturer specifications and relevant client standards, including OPAL and PDO RST SPEC, where applicable.</p>
+    <p>Every over-dimensional or heavy cargo movement must be independently assessed against applicable legislation, traffic regulations, police and road authority requirements, permit conditions, engineering assessments, manufacturer specifications and relevant industry and client standards, where applicable.</p>
     <p>The author makes no representation or warranty, express or implied, regarding the accuracy, completeness, reliability or suitability of the information or simulator outputs for any particular project or movement. Requirements and conditions may change without notice.</p>
     <p>Users remain solely responsible for their operational decisions, independent verification, risk assessments and compliance with applicable requirements.</p>
     <p>All rights in the original copyrightable material are reserved. No part of this work may be reproduced, republished, redistributed, modified, commercially exploited or presented as another person's work without prior written permission from the respective rights holder, except where permitted by applicable law.</p>
@@ -504,7 +504,7 @@ const MODS=[
    ["Re-check every line, bridge and sign crossing against the new height before release.",1,"Right. The measured height replaces the assumed one everywhere."],
    ["Deflate the tyres to win back the height.",0,"That changes the trailer set-up away from the approved drawing and calculation."]]}],
  acts:[{type:"calc",calc:"clear",title:"Clearance calculator",chal:{q:"Sag 8.5 m, loaded height 6.8 m, allowance 0.3 m, owner's minimum 1.5 m. Is the crossing a go?",o:[["Go, with 0.2 m to spare",0,"8.5 − 6.8 − 0.3 = 1.4 m, under the 1.5 m minimum."],["No-go: 0.1 m short of the minimum",1,"Right: 8.5 − (6.8 + 0.3) = 1.4 m clearance, 0.1 m below the owner's 1.5 m."],["Go, if the line is 33 kV",0,"Voltage sets the owner's minimum. Once set, the sum decides."]]}},
-  {type:"hot",scene:"route",title:"Spot the hazards on this route",hs:[[150,98,"Low line over a steep grade: record the gradient; no stop, reverse or jack under it"],[392,170,"Bridge: rating checked against gross weight; one heavy load at a time"],[608,190,"Roundabout furniture: signs and kerbs in the swept path need removal or a permit"],[748,236,"Wadi crossing: flooding and soft ground; weather stop limits and a waiting place"]]}],
+  {type:"hot",scene:"route",title:"Spot the hazards on this route",hs:[[150,98,"Low line over a steep grade: record the gradient; no stop, reverse or jack under it"],[392,170,"Bridge: rating checked against gross weight; one heavy load at a time"],[608,190,"Roundabout furniture: signs and kerbs in the swept path need removal or a permit"],[748,236,"River crossing: flooding and soft ground; weather stop limits and a waiting place"]]}],
  quiz:[{q:"What must you record for each overhead line?",o:["Its colour","Voltage and lowest sag height","Only its km"],a:1,w:"Voltage and lowest sag height let the owner set the clearance."},
   {q:"Who sets the minimum clearance for a line?",o:["The driver","The line owner, in writing","The police"],a:1,w:"The line owner's written clearance or isolation governs."},
   {q:"The convoy must hold. Where?",o:["Wherever it is","At a surveyed hold point, never under a line","Under a line, deck lowered"],a:1,w:"Hold points are surveyed with km and are clear of lines."},
@@ -515,7 +515,7 @@ const MODS=[
  blurb:"Pick the trailer from the load and the route, then prove every axle line.",
  lead:"Start from the heaviest piece, its footprint and the route's tightest limits. Then check cargo + trailer + prime mover against capacity and the law.",
  points:["Options: conventional or extendable trailer, hydraulic modular trailer (HMT), or SPMT. Ask suppliers to confirm.",
-  "Check payload, gross combination weight (GCW) and axle limits, then the legal limits. Oman example, Art. 24: 46 t, 2.70 m wide, 12/17 m long. Beyond these, it is an exceptional load.",
+  "Check payload, gross combination weight (GCW) and axle limits, then the legal limits for weight, width, length, height and axle load in the country of the move. Beyond any of them, it is an exceptional load.",
   "Repeat axle group loads with the CoG shifted forward, back and sideways. No group over its limit.",
   "Pull on the steepest grade must be below the pull available, with margin, or plan a pusher or second prime mover.",
   "Record the choice with reasons and supplier confirmation.",
@@ -535,7 +535,7 @@ const MODS=[
    ["Add an extra axle line just in case.",0,"Changes the drawing and calculation without proving anything."]]}],
  acts:[{type:"calc",calc:"axle",title:"Axle load calculator",chal:{q:"294 t gross on 17 axle lines of 2 axles each. What is the load per axle line?",o:[["8.64 t",0,"That's per axle: 17.29 ÷ 2."],["17.29 t",1,"Right: 294 ÷ 17 = 17.29 t per line, 8.64 t per axle."],["29.4 t",0,"That divides by 10 lines, not 17."]]}}],
  quiz:[{q:"What drives the equipment choice?",o:["The cheapest trailer available","The heaviest piece, its footprint and the route's tightest limits","The colour of the prime mover"],a:1,w:"Load and route limits come first."},
-  {q:"Oman example (Art. 24): above which gross weight is a load exceptional?",o:["26 t","46 t","100 t"],a:1,w:"46 t, 2.70 m wide and 12/17 m long in the guide's Oman example."},
+  {q:"When is a load exceptional?",o:["Only when it is over 100 t","When it is over any local legal limit for weight or size","Only when the client says so"],a:1,w:"Limits differ by country. Over any one of them, the load needs a permit."},
   {q:"Why repeat axle checks with the CoG shifted?",o:["To use more paper","Because real CoG has tolerance; no group may exceed its limit","The police ask for it"],a:1,w:"Shifted CoG cases protect every axle group."},
   {q:"294 t on 17 lines is about…",o:["17.3 t per line","8.6 t per line","34.6 t per line"],a:0,w:"294 ÷ 17 = 17.29 t per line."},
   {q:"Pull is short on the steepest grade. The fix?",o:["Pusher or second prime mover","Faster approach","Lighter driver"],a:0,w:"Plan the extra pull before the move."}]},
@@ -577,7 +577,7 @@ const MODS=[
   "Restraint is shown <b>per direction</b>, never as the sum of lashing SWL.",
   "No substitutions: belts where chains were asked, or a lower rating, is a gap.",
   "Worked example: 10 LS chains (longitudinal), 8 CS chains (cross and transverse), all 10 t SWL, plus 6 VL belts as additional vertical restraint.",
-  "Independent lashing survey: report, photos and certificates before release. On the road: checks at set intervals by road type (for example every 100 km on blacktop), recorded with km."],
+  "Independent lashing survey: report, photos and certificates before release. On the road: checks at set intervals by road type (for example every 100 km on paved roads), recorded with km."],
  fig:"lash",cap:"Plan view: LS restrain fore and aft, CS restrain sideways, VL hold down.",
  sc:[{q:"The rigging supplier delivered 10 t belts for the CS positions. The drawing says chains.",o:[
    ["Use the belts. Same SWL.",0,"The drawing and calculation asked for chains. “Belts where chains were asked” is a known red flag."],
@@ -597,16 +597,16 @@ const MODS=[
   {q:"A lashing point on the drawing doesn't exist. You…",o:["Improvise","Stop and get a revised drawing","Skip that lashing"],a:1,w:"Drawings must match the real cargo."},
   {q:"What goes under saddles and at contact points?",o:["Nothing","Friction mats and padding","Grease"],a:1,w:"Mats add friction and protect the cargo."},
   {q:"Who certifies the lashing before release?",o:["The driver","An independent lashing surveyor","The police"],a:1,w:"Survey report, photos and certificates before release."},
-  {q:"Example check interval on blacktop?",o:["Every 100 km","Once a week","Never"],a:0,w:"For example every 100 km on blacktop, more often on graded roads."}]},
+  {q:"Example check interval on paved roads?",o:["Every 100 km","Once a week","Never"],a:0,w:"For example every 100 km on paved roads, more often on graded roads."}]},
 
 {id:6,stage:3,title:"Permits & escort",short:"Permits",badge:"Permit Ready",
  blurb:"No permit, no move: every approval on board, in date, and matching the load.",
  lead:"Permits make the move legal. A missing or wrong permit stops the convoy and breaks the law.",
- points:["Exceptional load permit (Oman example: Naql, OMR 10 per axle load, 1 to 2 working days, print and carry).",
-  "Police movement and escort permit (ROP in Oman). Escort level checked against width, length, height and overhang.",
+ points:["Exceptional load permit from the road authority. Check the fee, the lead time and the format; print and carry it.",
+  "Police movement and escort permit where required. Escort level checked against width, length, height and overhang.",
   "Road authority approvals and structure owners' checks; line owner clearances; night driving approval for night legs.",
   "Each day's legs fit the moving hours the permit allows. Hours can differ by region.",
-  "Every trailer has a valid VOC, or the permit is refused.",
+  "Every vehicle and trailer has valid registration and operating papers, or the permit is refused.",
   "All permits attached to the TEP before sign-off. Allow lead time (about 11 days in the guide's timeline)."],
  fig:"permit",cap:"The permit pack travels with the convoy: printed, in date, and matching the load on the trailer.",
  sc:[{q:"Departure morning. The police permit field in the TEP still says “to be added”.",o:[
@@ -617,16 +617,16 @@ const MODS=[
    ["Drive slowly with lights on.",0,"Night driving needs its own approval and lighting layout."],
    ["Stop at a planned overnight point, or get the approval first.",1,"Right. Plan within the hours the permits allow."],
    ["Ask the escort to decide.",0,"The escort enforces the permit; it cannot extend it."]]},
-  {q:"One of the two trailers' VOC expired last week.",o:[
-   ["Use it; the trailer is fine mechanically.",0,"Without a valid VOC the permit can be refused."],
-   ["Renew the VOC or swap the trailer before applying.",1,"Right. Check VOC validity well before permit applications."],
+  {q:"One of the two trailers' registration expired last week.",o:[
+   ["Use it; the trailer is fine mechanically.",0,"Without valid registration the permit can be refused."],
+   ["Renew the registration or swap the trailer before applying.",1,"Right. Check that vehicle papers are valid well before permit applications."],
    ["Put both trailers on one permit.",0,"Each trailer needs valid registration."]]}],
- acts:[{type:"class",title:"Permit pack: go or no-go?",a:"Go",b:"No-go",items:[["Exceptional load permit printed and in the cab",0,"Print and carry."],["ROP escort permit says “to be added”",1,"Not issued means no move."],["Line owner's written clearance for each low line",0,"Required for every line needing it."],["Night leg planned, no night driving approval",1,"Night legs need approval."],["Escort vehicles match the permit's escort level",0,"The permit sets the escort; the convoy matches it."],["Trailer VOC expired",1,"Permit can be refused."]]}],
- quiz:[{q:"Oman example: who issues the exceptional load permit?",o:["Naql","The client","The shipper"],a:0,w:"Naql in the guide's Oman example, OMR 10 per axle load."},
+ acts:[{type:"class",title:"Permit pack: go or no-go?",a:"Go",b:"No-go",items:[["Exceptional load permit printed and in the cab",0,"Print and carry."],["Police escort permit says “to be added”",1,"Not issued means no move."],["Line owner's written clearance for each low line",0,"Required for every line needing it."],["Night leg planned, no night driving approval",1,"Night legs need approval."],["Escort vehicles match the permit's escort level",0,"The permit sets the escort; the convoy matches it."],["Trailer registration expired",1,"Permit can be refused."]]}],
+ quiz:[{q:"Who issues the exceptional load permit?",o:["The road or transport authority","The client","The shipper"],a:0,w:"The road or transport authority of the country or region. Check its fee and lead time early."},
   {q:"What sets the escort level?",o:["The load's width, length, height and overhang","The driver's experience","The weather"],a:0,w:"Escort level follows the dimensions."},
   {q:"A night leg needs…",o:["Only headlights","Night driving approval and lighting layout","Nothing extra"],a:1,w:"Night moves need approval and lighting."},
   {q:"When are permits attached to the TEP?",o:["After the move","Before sign-off","Never"],a:1,w:"Every permit attached before sign-off."},
-  {q:"Why check trailer VOC early?",o:["Without it the permit can be refused","For insurance photos","It sets speed"],a:0,w:"A missing VOC blocks the permit."}]},
+  {q:"Why check trailer papers early?",o:["Without it the permit can be refused","For insurance photos","It sets speed"],a:0,w:"Missing or expired papers block the permit."}]},
 
 {id:7,stage:7,title:"Site, crane & release checks",short:"Site & crane",badge:"Safe Release",
  blurb:"The site must be ready and the lift controlled; lashings come off only after the cranes have taken up the weight.",
@@ -664,7 +664,7 @@ const MODS=[
  lead:"On the road the plan meets reality. Journey management, the lowest speed limit and a tested call tree keep the move under control.",
  points:["Go/no-go and toolbox talk before leaving: permits on board, weather and daylight OK, crew and escorts in position.",
   "Convoy order: police lead, pilot car, prime mover and trailer, rear escort. Use the lowest of legal, engineering and client speeds.",
-  "Driver hours, Oman example (Art. 29): no more than 8 hours continuous driving, then 8 hours rest.",
+  "Driver hours: follow the local rules on driving and rest, or the client rules if they are stricter. Log the hours for each driver.",
   "Journey manager on duty day and night, live tracking, working radios, daily km log. One heavy load on a bridge at a time.",
   "Contingency: workshop, standby prime mover and tyre crew named; a jacking plan for a loaded HMT; wind and visibility stop limits.",
   "Call tree tested before departure, including the line owner's emergency number; written follow-up within 24 hours."],
@@ -683,8 +683,8 @@ const MODS=[
    ["Stop on the carriageway.",0,"A stopped ODC on the road is a collision risk. Use a safe place."]]}],
  acts:[{type:"class",title:"Departure check: go or no-go?",a:"Go",b:"No-go",items:[["Toolbox talk signed by all crew and escorts",0,"Required."],["Walk-down item still open: one beacon not working",1,"Leaving with open items is a known red flag."],["Riggers travelling with the convoy",0,"They help the driver, who is responsible for the load, check the lashing on the road."],["Journey Manager not rostered for the night stop",1,"The Journey Manager is on duty day and night."],["Call tree numbers tested this morning",0,"Test before departure."]]},
   {type:"order",title:"Order the incident call tree",items:["Driver","Journey Manager","Transport contractor","Logistics provider","Client"]}],
- quiz:[{q:"Where are the ROP escorts in the guide's convoy?",o:["Front only","Front and rear","Rear only"],a:1,w:"ROP front and rear, with pilot cars either side of the prime mover and trailer."},
-  {q:"Oman example (Art. 29) driver hours?",o:["12 h continuous","8 h continuous, then 8 h rest","No limit with escort"],a:1,w:"8 hours continuous driving, then 8 hours rest."},
+ quiz:[{q:"Where are the police escorts in the guide's convoy?",o:["Front only","Front and rear","Rear only"],a:1,w:"Police front and rear, with pilot cars either side of the prime mover and trailer."},
+  {q:"Which limit applies to driver hours?",o:["No limit with an escort","The stricter of the local rules and the client rules","Whatever the driver feels able to do"],a:1,w:"Follow the stricter limit, and log hours and rest for each driver."},
   {q:"On a bridge…",o:["One heavy load at a time","Two loads to save time","Stop mid-span"],a:0,w:"Traffic held, one load at a time."},
   {q:"When is the call tree tested?",o:["After an incident","Before departure","Never"],a:1,w:"Numbers are tested before leaving."},
   {q:"Written incident follow-up within…",o:["24 hours","1 week","1 month"],a:0,w:"Written follow-up within 24 hours."}]}
@@ -694,14 +694,14 @@ const MODS=[
 const SCX=[
  [["frame","A frame left out of the data changes height, weight and CoG at once: every clearance, axle and lashing figure downstream is wrong."],
   ["rev","The approval is only valid for what the reviewer saw. Moving on a different revision means moving without approval, and insurance may not respond."],
-  ["weigh","Under-declared weight overloads axles and lashings, and an overweight vehicle may not continue until the excess is unloaded (Oman example, Art. 26)."]],
+  ["weigh","Under-declared weight overloads axles and lashings, and in many countries an overweight vehicle may not continue until the excess is unloaded."]],
  [["line","Contact or flashover with a live line can kill the crew and black out a town. The line owner's minimum is a hard limit, not a target."],
   ["slope","A real line-trip alert: a heavy carrier stopped on a steep grade under a live line; raising its jacks tripped the line. Most of the risk sits in unplanned stops."],
   ["height","A few centimetres decide every line, bridge and sign crossing. The route survey is only as good as the height it was checked against."]],
  [["bridge","A bridge failure under a 294 t load is catastrophic and public. Structures are checked by their owner before the permit is applied for."],
   ["grade","A combination that stalls on a grade can roll back. Pull margin is planned before the move, never discovered on the hill."],
   ["cog","Real CoG has tolerance and cargo can shift. A shifted CoG can push one axle group over its limit while the total looks fine."]],
- [["wind","Wind on a tall, wide face adds side load exactly where the stability margin is smallest. Desert winds rise fast."],
+ [["wind","Wind on a tall, wide face adds side load exactly where the stability margin is smallest. Wind can rise fast on open ground."],
   ["speed","Lateral force grows with the square of speed. 40 km/h on a 30 km/h design is almost 80% more side load in a curve."],
   ["turn","A tighter radius raises lateral acceleration at the same speed. The calculation must use the real radius from the survey."]],
  [["belt","Belts stretch more and cut on edges; a lower rating changes the restraint the calculation proved. Substitutions void the design."],
@@ -709,7 +709,7 @@ const SCX=[
   ["log","If checks are not recorded with km, nobody can prove the lashing was kept tight. After an incident, unrecorded checks did not happen."]],
  [["permit","Without the police permit the convoy is illegal and can be stopped, fined and held at the roadside with an oversize load."],
   ["moon","Night legs carry extra risk: visibility, fatigue and lighting. They need their own approval and lighting layout."],
-  ["voc","An expired VOC can get the permit refused at the last minute, which delays the whole move and every party waiting on it."]],
+  ["voc","Expired vehicle papers can get the permit refused at the last minute, which delays the whole move and every party waiting on it."]],
  [["release","An unlashed load on a trailer is free to move. Many offloading incidents happen in the minutes between lashing off and crane on."],
   ["plan","A loaded trailer waiting at site for a lift plan is a parked hazard, and the pressure to improvise a heavy lift is high."],
   ["inspect","Damage found later cannot be placed on the right party. Photos at arrival protect everyone and close the move cleanly."]],
@@ -740,7 +740,7 @@ function mini(kind){const W=320,H=120;const g=`<rect width="${W}" height="${H}" 
   log:g+doc(120,8,"km ?","daily log","var(--high)"),
   permit:g+doc(120,8,"TO BE","ADDED","var(--high)")+t(40,40,0,12)+"Police</text>"+t(40,56,0,12)+"permit</text>",
   moon:`<rect width="320" height="120" rx="4" style="fill:#13241a"/><circle cx="260" cy="30" r="14" style="fill:#f4e7b5"/><path d="M0 100H320" style="stroke:#55705d" stroke-width="10"/>`+trk(90,96,.8)+t(20,30,0,12,"#ffb37a")+"night leg · no approval</text>",
-  voc:g+trk(80,100)+`<rect x="210" y="20" width="80" height="34" rx="3" style="fill:var(--high-bg);stroke:var(--high)" stroke-width="2"/>`+t(250,42,1,12,"var(--high)")+"VOC expired</text>",
+  voc:g+trk(80,100)+`<rect x="210" y="20" width="80" height="34" rx="3" style="fill:var(--high-bg);stroke:var(--high)" stroke-width="2"/>`+t(250,42,1,12,"var(--high)")+"Expired</text>",
   release:g+trk(110,100)+`<path d="M60 100L40 12" style="stroke:var(--c-amber)" stroke-width="8"/><path d="M135 62l-8 30M170 62l8 30" style="stroke:var(--high)" stroke-width="2" stroke-dasharray="3 3"/>`+t(230,30,1,11,"var(--high)")+"chains off, crane not ready</text>",
   plan:g+doc(120,8,"DRAFT","lift plan","var(--high)")+trk(10,100,.6),
   inspect:g+doc(60,8,"✓ photos","on arrival","var(--brand)")+`<rect x="190" y="34" width="70" height="46" rx="6" style="fill:var(--fg)"/><circle cx="225" cy="57" r="14" style="fill:var(--card)"/><circle cx="225" cy="57" r="8" style="fill:var(--fg)"/>`,
@@ -750,7 +750,7 @@ function mini(kind){const W=320,H=120;const g=`<rect width="${W}" height="${H}" 
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">${S[kind]||g}</svg>`;}
 
 /* ---- RASCI matrix: shared by the guide and the training ---- */
-const RASCI_COLS=[["TP","Transport Planner"],["TS","Transport Supervisor (on site)"],["JM","Journey Manager"],["CTM","Control Tower Manager"],["DR","Driver"],["LS","Lift Supervisor"],["RG","Riggers"],["HSE","HSE Officer"],["SV","Surveyor"],["CL","Client"],["MWS","MWS / engineer"],["AU","ROP / road authority / line owner"]];
+const RASCI_COLS=[["TP","Transport Planner"],["TS","Transport Supervisor (on site)"],["JM","Journey Manager"],["CTM","Control Tower Manager"],["DR","Driver"],["LS","Lift Supervisor"],["RG","Riggers"],["HSE","HSE Officer"],["SV","Surveyor"],["CL","Client"],["MWS","MWS / engineer"],["AU","Police / road authority / line owner"]];
 const RASCI_KEY=[["R","Responsible","does the work"],["A","Accountable","owns the result and signs it off; one per row"],["S","Support","provides people, equipment or help"],["C","Consulted","gives input before the work is done"],["I","Informed","told of the result"]];
 /* each row: [activity, {role:letter}]  "A/R" = accountable and does the work */
 const RASCI=[
@@ -966,7 +966,7 @@ function figLash(dir){const W=620,H=250;let h=`<rect width="${W}" height="${H}" 
   h+=`<text x="20" y="30" font-size="13" font-weight="700" style="fill:var(--fg)">LS longitudinal</text><text x="${W/2}" y="30" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--brand)">CS cross &amp; transverse</text><text x="${W-20}" y="30" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--high)">VL belts</text>`;
   h+=`<path d="M300 232H220" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#ar)"/><text x="310" y="236" font-size="12" style="fill:var(--muted)">direction of travel</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Lashing plan view">${defs()}${h}</svg>`;}
-function figPermit(){const D=["Exceptional load permit","ROP escort permit","Road authority","Line owner clearances","Night driving approval","Trailer VOC"];
+function figPermit(){const D=["Exceptional load permit","Police escort permit","Road authority","Line owner clearances","Night driving approval","Trailer registration papers"];
   let h=`<rect width="620" height="200" style="fill:var(--card)"/>`;D.forEach((t,i)=>{const x=20+(i%3)*200,y=20+Math.floor(i/3)*92;
     h+=`<rect x="${x}" y="${y}" width="180" height="76" rx="4" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><path d="M${x+150} ${y}l30 0v26h-30z" style="fill:var(--chip)"/><circle cx="${x+22}" cy="${y+26}" r="11" style="fill:var(--brand)"/><path d="M${x+16} ${y+26}l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.5"/><text x="${x+40}" y="${y+31}" font-size="13" font-weight="600" style="fill:var(--fg)">${t.split(" ").slice(0,2).join(" ")}</text><text x="${x+40}" y="${y+50}" font-size="13" font-weight="600" style="fill:var(--fg)">${t.split(" ").slice(2).join(" ")}</text><path d="M${x+14} ${y+62}h150" style="stroke:var(--line)"/>`;});
   return `<svg viewBox="0 0 620 200" role="img" aria-label="Permit pack">${h}</svg>`;}
@@ -974,10 +974,10 @@ function figSite(){const S=["Arrive lashed","Inspect & ground","Cranes take weig
   let h=`<rect width="620" height="150" style="fill:var(--card)"/><path d="M40 75H580" style="stroke:var(--line)" stroke-width="6"/>`;
   S.forEach((t,i)=>{const x=60+i*125;h+=`<circle cx="${x}" cy="75" r="22" style="fill:${i===3?"var(--accent)":"var(--brand)"}"/><text x="${x}" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${i+1}</text><text x="${x}" y="${i%2?128:36}" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--fg)">${t}</text>`;});
   return `<svg viewBox="0 0 620 150" role="img" aria-label="Release sequence">${h}</svg>`;}
-function figConvoy(){const V=[["ROP",14,"var(--c-blue)",62],["Pilot",104,"var(--c-amber)",62],["Prime mover + trailer",200,"var(--brand)",220],["Pilot",456,"var(--c-amber)",62],["ROP",546,"var(--c-blue)",62]];
+function figConvoy(){const V=[["Police",14,"var(--c-blue)",62],["Pilot",104,"var(--c-amber)",62],["Prime mover + trailer",200,"var(--brand)",220],["Pilot",456,"var(--c-amber)",62],["Police",546,"var(--c-blue)",62]];
   let h=`<rect width="640" height="150" style="fill:var(--card)"/><rect y="88" width="640" height="34" style="fill:var(--chip)"/><path d="M0 105H640" style="stroke:#fff" stroke-dasharray="16 12" stroke-width="2"/>`;
   V.slice().reverse().forEach(([t,x,c,w])=>{h+=`<rect x="${x}" y="68" width="${w}" height="22" rx="4" style="fill:${c}"/><circle cx="${x+12}" cy="92" r="7" style="fill:var(--fg)"/><circle cx="${x+w-12}" cy="92" r="7" style="fill:var(--fg)"/><text x="${x+w/2}" y="56" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--fg)">${t}</text>`;});
-  h+=`<path d="M630 140H520" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#ar)"/><text x="10" y="142" font-size="12" style="fill:var(--muted)">← direction of travel: ROP escort front and rear, pilot cars either side of the load</text>`;
+  h+=`<path d="M630 140H520" style="stroke:var(--accent)" stroke-width="3" marker-end="url(#ar)"/><text x="10" y="142" font-size="12" style="fill:var(--muted)">← direction of travel: police escort front and rear, pilot cars either side of the load</text>`;
   return `<svg viewBox="0 0 640 150" role="img" aria-label="Convoy order">${defs()}${h}</svg>`;}
 function figSwing(){const s=7.6,X0=253,Y0=268,P=(x,y)=>[X0+x*s,Y0-y*s],CP=[[-18,11],[38,11]],L=12;
   const f=n=>n.toFixed(1),ld=(cx,cy,dash)=>{const [x,y]=P(cx-15,cy+2.3);return `<rect x="${f(x)}" y="${f(y)}" width="${f(30*s)}" height="${f(4.6*s)}" rx="${f(2.3*s)}" style="fill:${dash?"none":"var(--panel)"};stroke:var(--fg)" stroke-width="2"${dash?' stroke-dasharray="6 4" opacity=".6"':""}/>`;};
@@ -1023,7 +1023,7 @@ const CALC={
   note:"Use the line owner's written figure for the minimum. Example values only."},
  axle:{f:[["cargo","Cargo weight (t)",226,1],["tr","Trailer self weight (t)",68,1],["lines","Axle lines",17,1],["apl","Axles per line",2,1],["cap","Rated capacity per line (t, from the trailer data)",32,.1]],
   run:v=>{const g=v.cargo+v.tr,pl=g/Math.max(1,v.lines),u=pl/v.cap*100;return {fig:figAxle(v),res:[["Gross on axles",f2(g,0)+" t"],["Per axle line",f2(pl,2)+" t"],["Per axle",f2(pl/Math.max(1,v.apl),2)+" t"],["Utilisation",f2(u,1)+"%"]],
-   v:u>100?["no","Over the rated line capacity. More axle lines or a different trailer."]:g>46?["amb",`Within trailer capacity, but ${f2(g,0)} t is over 46 t: an exceptional load permit is needed (Oman example, Art. 24).`]:["ok","Within capacity and the 46 t legal gross (Oman example)."]};},
+   v:u>100?["no","Over the rated line capacity. More axle lines or a different trailer."]:["ok",`Within trailer capacity. Now compare ${f2(g,0)} t gross and the axle loads with the local legal limits: over any of them, an exceptional load permit is needed.`]};},
   note:"Rated capacity varies by trailer, speed and tyre: use the supplier's data. Worked example: 41.5% normal use."},
  tip:{f:[["b","Tipping edge from the CoG vertical, b (m)",.59,.01],["h","CoG height above the pivot, h (m)",3.57,.01],["min","Minimum angle agreed with the reviewer (°)",8,.5]],
   run:v=>{const th=Math.atan(v.b/Math.max(.01,v.h))*180/Math.PI;return {fig:figTip(v),res:[["Stability angle",f2(th,2)+"°"],["Minimum",f2(v.min,1)+"°"],["Lateral g it resists",f2(Math.tan(th*Math.PI/180),3)+" g"]],
